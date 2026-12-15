@@ -1,0 +1,4 @@
+# One question per rule, worded the way an analyst would ask it.
+- {id: Q1, rule: R1, text: "Which of our products are hit by the new phthalate restriction, and from when?"}
+- {id: Q2, rule: R2, text: "Do any of our products fail the packaging heavy metals limit?"}
+- {id: Q3, rule: R3, text: "If the DBP amendment goes through, which of our products would be affected?"}

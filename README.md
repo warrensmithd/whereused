@@ -26,11 +26,32 @@ Everything is synthetic: a fictional appliance maker, 12 products, 30 parts, 13 
 
 - [x] Catalog, rules and answer key
 - [x] Code: where-used walk, unit handling, per-component interval roll-up, alternates, revisions, exemptions
-- [ ] Question parsing and the answer gate
-- [ ] Benchmark
+- [x] Question to rule, fixed-format answer, and the answer gate (`whereused/pipeline.py`, `whereused/agate.py`)
+- [x] Benchmark runner (`bench/`); real-model results pending
 - [ ] Browser demo
 
 ```
 pip install -e ".[dev]"
 pytest
+```
+
+## Benchmark with a real model
+
+In a fresh virtual environment, one line at a time:
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev,anthropic]"
+cp .env.example .env
+open -e .env
+```
+
+Paste your key after `ANTHROPIC_API_KEY=`, save, then:
+
+```
+set -a && source .env && set +a
+python bench/check_key.py
+python bench/run.py --runs 3
+python bench/summarize.py bench/results-2026-12-15.json
 ```
