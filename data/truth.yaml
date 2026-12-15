@@ -1,0 +1,24 @@
+# Hand-written answer key. Code must reproduce it (tests/test_truth.py).
+# status: affected | not_affected | cant_tell | exempt | pending (affected only if a proposal is adopted)
+R1:
+  P01: {status: affected, trap: "Dilution: DEHP is 0.2% of the 100 g power cord but about 0.01% of the 2 kg kettle; the limit is per component"}
+  P02: {status: affected, trap: "Shared harness H1"}
+  P03: {status: cant_tell, trap: "The drill grip's material has no declaration on file"}
+  P04: {status: cant_tell, trap: "The lamp jacket is \"≤ 0.1 %\": it may be exactly 0.1%"}
+  P05: {status: cant_tell, trap: "The jacket has an approved alternate: the PVC one is affected, the TPE one isn't"}
+  P06: {status: not_affected, trap: "Revision A used harness H1; the current revision B doesn't"}
+  P07: {status: affected, trap: "Shared harness H1"}
+  P08: {status: not_affected, trap: "DEHP \"<0.1 %\" is below; its DBP is only covered by a proposal (R3)"}
+  P09: {status: affected, trap: "The sheath mass is in kg: 12 g of 60 g gives exactly 0.1%, which is at the limit"}
+  P10: {status: exempt, trap: "A spare part for a product already on the market"}
+  P11: {status: affected, trap: "Shared harness H1"}
+  P12: {status: affected, trap: "Four levels deep: heater module, control board assembly, harness, cord"}
+R2:
+  P03: {status: affected, trap: "Each metal is under 100 ppm; together they are 105 ppm"}
+  P09: {status: affected, trap: "Same printed carton board, smaller box"}
+  default: not_affected
+R3:
+  P03: {status: cant_tell, trap: "The grip still has no declaration, so DBP can't be ruled out either"}
+  P10: {status: exempt, trap: "Spare parts are exempt from the amendment too"}
+  P08: {status: pending, trap: "DBP at 0.3% would be over 0.1% if the proposal is adopted"}
+  default: not_affected

@@ -1,0 +1,54 @@
+# A fictional appliance maker's catalog. Every product, part and supplier is invented.
+# A part either is made of materials (a "component": materials with masses) or is built from other parts.
+# Masses are in grams unless a unit is given. Packaging parts are marked `packaging: true`.
+# `alternates`: approved substitutes for a child part; either one may ship.
+parts:
+  CORD-A:    {name: "Power cord 1.2 m, PVC", materials: [[M01, 40], [M04, 60]]}
+  CORD-B:    {name: "Power cord 1.2 m, TPE", materials: [[M12, 40], [M04, 60]]}
+  PLUG-1:    {name: "Mains plug", materials: [[M03, 20], [M04, 8]]}
+  H1:        {name: "Mains harness A", children: [CORD-A, PLUG-1]}
+  H3:        {name: "Mains harness B", children: [CORD-B, PLUG-1]}
+  PCB-1:     {name: "Control board", materials: [[M03, 30], [M04, 10]]}
+  CB1:       {name: "Control board assembly", children: [H1, PCB-1]}
+  ELEM-1:    {name: "Heating element", materials: [[M11, 300]]}
+  HM1:       {name: "Heater module", children: [CB1, ELEM-1]}
+  HOUSING-2: {name: "Fan heater housing", materials: [[M03, 900]]}
+  KETTLE-BODY:  {name: "Kettle body", materials: [[M11, 1200], [M03, 700]]}
+  DRYER-BODY:   {name: "Hair dryer body", materials: [[M03, 400], [M05, 20]]}
+  MIXER-BODY:   {name: "Hand mixer body", materials: [[M03, 500], [M11, 200]]}
+  TOASTER-BODY: {name: "Toaster body", materials: [[M11, 1000], [M03, 300]]}
+  GRINDER-BODY: {name: "Coffee grinder body", materials: [[M03, 450], [M11, 250]]}
+  JACKET-L:  {name: "Lamp cable jacket", materials: [[M02, 30]]}
+  LAMP-HEAD: {name: "Lamp head and arm", materials: [[M03, 200], [M04, 30]]}
+  JACKET-E:  {name: "Extension cord jacket, PVC", materials: [[M09, 120]]}
+  JACKET-E2: {name: "Extension cord jacket, TPE", materials: [[M12, 120]]}
+  SOCKET-3:  {name: "Triple socket", materials: [[M03, 150], [M04, 40]]}
+  DRILL-BODY: {name: "Drill body", materials: [[M03, 600], [M11, 400]]}
+  GRIP-1:    {name: "Drill grip", materials: [[M10, 80]]}
+  CABLE-C:   {name: "Charger cable", materials: [[M01, 0.012, kg], [M04, 48]]}
+  BRICK:     {name: "Charger brick", materials: [[M03, 60], [M04, 20]]}
+  HOSE-BODY: {name: "Hose body 15 m", materials: [[M08, 1800]]}
+  COUPLING:  {name: "Hose coupling", materials: [[M03, 100]]}
+  PKG-KRAFT:   {name: "Kraft carton", packaging: true, materials: [[M13, 300]]}
+  PKG-PRINT:   {name: "Printed carton, large", packaging: true, materials: [[M06, 250]]}
+  PKG-PRINT-S: {name: "Printed carton, small", packaging: true, materials: [[M06, 80]]}
+  PKG-BLISTER: {name: "Blister pack", packaging: true, materials: [[M07, 60]]}
+
+products:
+  P01: {name: "Electric kettle 1.7 L", bom: [H1, KETTLE-BODY, PKG-KRAFT]}
+  P02: {name: "Hair dryer 2000 W", bom: [H1, DRYER-BODY, PKG-KRAFT]}
+  P03: {name: "Cordless drill kit", bom: [DRILL-BODY, GRIP-1, PKG-PRINT]}
+  P04: {name: "LED desk lamp", bom: [JACKET-L, LAMP-HEAD, PKG-KRAFT]}
+  P05: {name: "Extension cord 3 m", bom: [{part: JACKET-E, alternates: [JACKET-E2]}, SOCKET-3, PKG-KRAFT]}
+  P06:
+    name: "Coffee grinder"
+    current: B
+    revisions:
+      A: {bom: [H1, GRINDER-BODY, PKG-KRAFT], note: "Superseded in 2026"}
+      B: {bom: [H3, GRINDER-BODY, PKG-KRAFT]}
+  P07: {name: "Hand mixer", bom: [H1, MIXER-BODY, PKG-BLISTER]}
+  P08: {name: "Garden hose 15 m", bom: [HOSE-BODY, COUPLING, PKG-KRAFT]}
+  P09: {name: "Phone charger", bom: [CABLE-C, BRICK, PKG-PRINT-S]}
+  P10: {name: "Kettle power cord (spare part)", spare_part_for: P01, bom: [H1]}
+  P11: {name: "Toaster", bom: [H1, TOASTER-BODY, PKG-KRAFT]}
+  P12: {name: "Fan heater", bom: [HM1, HOUSING-2, PKG-KRAFT]}

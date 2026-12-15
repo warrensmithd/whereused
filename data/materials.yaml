@@ -1,0 +1,25 @@
+# Material declarations from suppliers. Fictional suppliers; real substances and CAS numbers.
+# A declaration lists every substance in the material ("full"), so a substance not listed is absent.
+# `rows` are printed exactly as the supplier wrote them. M10 has no declaration on file.
+M01: {name: "PVC compound, flexible, grade F1", supplier: Sample Supplier 11, declaration: full, rows: [
+  [PVC resin, 9002-86-2, "60 - 70 %"], [Calcium carbonate, 471-34-1, "20 - 30 %"],
+  [Bis(2-ethylhexyl) phthalate (DEHP), 117-81-7, "0.5 %"]]}
+M02: {name: "PVC compound, low phthalate, grade F2", supplier: Sample Supplier 11, declaration: full, rows: [
+  [PVC resin, 9002-86-2, "65 - 75 %"], [Calcium carbonate, 471-34-1, "20 - 30 %"],
+  [Bis(2-ethylhexyl) phthalate (DEHP), 117-81-7, "≤ 0.1 %"]]}
+M03: {name: "ABS resin", supplier: Sample Supplier 12, declaration: full, rows: [[ABS copolymer, 9003-56-9, "100 %"]]}
+M04: {name: "Copper conductor", supplier: Sample Supplier 13, declaration: full, rows: [[Copper, 7440-50-8, "100 %"]]}
+M05: {name: "Silicone rubber", supplier: Sample Supplier 14, declaration: full, rows: [[Silicone polymer, 63148-62-9, "100 %"]]}
+M06: {name: "Printed carton board", supplier: Sample Supplier 15, declaration: full, rows: [
+  [Lead, 7439-92-1, "40 ppm"], [Cadmium, 7440-43-9, "30 ppm"], [Chromium (VI), 18540-29-9, "20 ppm"], [Mercury, 7439-97-6, "15 ppm"]]}
+M07: {name: "PET blister film", supplier: Sample Supplier 16, declaration: full, rows: [
+  [Polyethylene terephthalate, 25038-59-9, "99 - 100 %"], [Lead, 7439-92-1, "10 ppm"]]}
+M08: {name: "PVC hose compound", supplier: Sample Supplier 17, declaration: full, rows: [
+  [PVC resin, 9002-86-2, "55 - 65 %"], [Dibutyl phthalate (DBP), 84-74-2, "0.3 %"],
+  [Bis(2-ethylhexyl) phthalate (DEHP), 117-81-7, "<0.1 %"]]}
+M09: {name: "PVC jacket compound, grade J", supplier: Sample Supplier 18, declaration: full, rows: [
+  [PVC resin, 9002-86-2, "60 - 70 %"], [Bis(2-ethylhexyl) phthalate (DEHP), 117-81-7, "0.4 %"]]}
+M10: {name: "Rubber grip compound", supplier: Sample Supplier 19, declaration: none, rows: []}
+M11: {name: "Steel", supplier: Sample Supplier 20, declaration: full, rows: [[Iron, 7439-89-6, "98 - 99 %"]]}
+M12: {name: "TPE compound", supplier: Sample Supplier 21, declaration: full, rows: [[Thermoplastic elastomer, 9003-55-8, "100 %"]]}
+M13: {name: "Kraft carton", supplier: Sample Supplier 22, declaration: full, rows: [[Lead, 7439-92-1, "5 ppm"]]}
