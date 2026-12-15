@@ -28,8 +28,8 @@ Everything is synthetic: a fictional appliance maker, 12 products, 30 parts, 13 
 - [x] Code: where-used walk, unit handling, per-component interval roll-up, alternates, revisions, exemptions
 - [x] Question to rule, fixed-format answer, and the answer gate (`whereused/pipeline.py`, `whereused/agate.py`)
 - [x] Benchmark runner (`bench/`). First real run, 12 products: gated 108 of 108; raw 78 of 108 with no missed products (`bench/results-2026-12-15*.json`)
-- [ ] Large catalog run: `python bench/run.py --runs 3 --data bench/large` (500 products, built by `bench/scale.py`)
-- [ ] Browser demo
+- [x] Large catalog run, 500 products (`bench/results-v3-500.json`): gated 4,500 of 4,500; raw 4,326 of 4,500, no product missed, every error a scope or label mismatch
+- [x] Browser demo: [Whereused on claude.ai](https://claude.ai/artifact/7Xj5uGnroZKvreET3MuTCg). `python web/build_artifact.py` bundles it with Pyodide; `python web/dev_server.py` serves it locally with the mock
 
 ```
 pip install -e ".[dev]"

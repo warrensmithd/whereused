@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 
-from .catalog import Catalog
+from .catalog import fmt_date, Catalog
 
 LABELS = [("pending", r"affected only if the proposal is adopted"), ("not_affected", r"not affected"),
           ("cant_tell", r"can'?t tell"), ("exempt", r"exempt"), ("affected", r"affected")]
@@ -141,7 +141,7 @@ def check(answer: str, p: dict, cat: Catalog) -> AResult:
     # Numbers and dates may come from code's facts or straight from the source data (the catalog, the
     # declarations, any rule). A number the model computed itself, like a gram figure, is still refused.
     blob = json.dumps(p, ensure_ascii=False)
-    source = blob + cat.source_text() + " ".join(r.starts.strftime("%B %-d, %Y") for r in cat.rules.values())
+    source = blob + cat.source_text() + " ".join(fmt_date(r.starts) for r in cat.rules.values())
     ok = {d for d in (_dec(n) for n in re.findall(r"\d+(?:\.\d+)?", source)) if d is not None} | ALWAYS
     for m in NUM.finditer(answer):
         v = _dec(m[1])

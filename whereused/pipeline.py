@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass, field
 
 from . import agate
-from .catalog import Catalog, load
+from .catalog import fmt_date, Catalog, load
 from .compute import where_used
 from .llm import LLM, get_llm
 
@@ -45,7 +45,7 @@ def rule_menu(cat: Catalog) -> str:
 def packet(rule_id: str, cat: Catalog | None = None) -> dict:
     cat = cat or load()
     r = cat.rules[rule_id]
-    out = {"rule": {"id": r.id, "name": r.name, "status": r.status, "starts": r.starts.strftime("%B %-d, %Y"),
+    out = {"rule": {"id": r.id, "name": r.name, "status": r.status, "starts": fmt_date(r.starts),
                     "limit": r.limit_text, "applies_to": "each packaging component" if r.scope == "packaging" else "each component",
                     "substances": [n for n, _ in r.substances], "sum_of_substances": not r.each, "text": r.text},
            "lists": {k: [] for k, _ in LISTS}}

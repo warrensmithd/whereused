@@ -17,6 +17,11 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 UNITS = {"g": Decimal(1), "kg": Decimal(1000), "mg": Decimal("0.001")}
 
 
+def fmt_date(d: date) -> str:
+    """"July 1, 2027", without platform-specific strftime flags (the browser demo runs on Pyodide)."""
+    return f"{d:%B} {d.day}, {d.year}"
+
+
 class CatalogError(ValueError):
     pass
 

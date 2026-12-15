@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whereused demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a compliance desk the morning a rule changes: calm, exact, a little urgent.
+   IDEA: the product line-up as a wall of cards, each lit by what code found inside it.
+   PICTURE: twelve product cards, each opening to the path from product down to the substance.
+   COLOUR and TYPE: paper white, ink, red for affected, amber for can't tell, IBM Plex.
+   LAYOUT: question, rule, the wall of products, then the model's explanation and what goes out. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#121416);--panel:light-dark(#fff,#1b1e22);--ink:light-dark(#16191d,#eceae4);--mute:light-dark(#5b616b,#a3a8b0);--line:light-dark(#dcdad3,#30343a);--soft:light-dark(#eeede8,#24282d);--affected:#b3261e;--cant:#a35c00;--ok:#1f7a4d;--pend:#6b4fbb;--exempt:#5b616b;--fix:#b86a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1320px;margin:0 auto;padding:28px max(4vw,16px) 60px}
+h1{font-size:38px;line-height:1.05;margin:0}h2{font-size:19px;margin:0 0 10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button,select,input{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+button{cursor:pointer}button.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;min-width:130px}
+button:disabled{opacity:.5;cursor:wait}:focus-visible{outline:3px solid #2f5bd3;outline-offset:2px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}.hint{font-size:13px;color:var(--mute)}.err{color:var(--affected)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+.badge{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--mute)}.badge.live{background:var(--ok);color:#fff}
+.lede{color:var(--mute);margin:6px 0 18px;max-width:80ch}
+</style>
+<header><h1>Whereused</h1><span class="badge" id="prov">loading</span></header>
+<p class="lede">A rule changes, and the first question is always the same: <strong>which of our products does it hit?</strong> Ask in plain English. Code walks every product's bill of materials down to each part, does the arithmetic per component, and sorts the products into affected, can't tell, exempt and not affected. The model only picks the rule and explains the answer. <strong>It may never add a product to a list, drop one, or do the math.</strong></p>
+
+<style>
+.ask{display:grid;gap:12px}
+.ask .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ask input[type=text]{flex:1 1 420px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:36px;padding:4px 12px;font-size:14px;border-radius:99px}
+</style>
+<section class="panel ask">
+  <h2>Ask</h2>
+  <div class="chips" id="chips"></div>
+  <div class="row"><input type="text" id="q" aria-label="Your question" maxlength="400"><button class="go" id="run" type="button">Run</button></div>
+  <div class="row">
+    <label class="hint" for="sim">Force a mistake in the model's answer</label>
+    <select id="sim"></select>
+    <span class="hint" id="status"></span>
+  </div>
+</section>
+
+<style>
+.rule{margin-top:16px;display:none}
+.rule .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin-bottom:6px}
+.rule p{margin:0;font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;color:#fff;white-space:nowrap}
+.tag.final{background:var(--ink);color:var(--bg)}.tag.proposed{background:var(--pend)}
+</style>
+<section class="panel rule" id="rule"></section>
+
+<style>
+.wall{margin-top:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin-bottom:10px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c,var(--line));border-radius:12px;padding:12px 14px}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .name{font-weight:600}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;color:#fff;background:var(--c);white-space:nowrap}
+.card p{margin:6px 0 0;font-size:14px}
+.card details{margin-top:6px;font-size:13px}.card summary{cursor:pointer;color:var(--mute)}
+.path{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--mute);margin-top:6px}
+.find{border-top:1px solid var(--line);padding:6px 0}.find:first-of-type{border-top:0}
+.find b{color:var(--c)}
+.contrast{font-size:13px;color:var(--mute);margin-top:6px}
+[data-s=affected]{--c:var(--affected)}[data-s=cant_tell]{--c:var(--cant)}[data-s=not_affected]{--c:var(--ok)}[data-s=pending]{--c:var(--pend)}[data-s=exempt]{--c:var(--exempt)}
+[data-f=above]{--c:var(--affected)}[data-f=cant_tell]{--c:var(--cant)}[data-f=below]{--c:var(--ok)}
+</style>
+<section class="wall">
+  <h2>Code decides, product by product</h2>
+  <div class="legend"><span data-s="affected">Affected</span><span data-s="pending">Affected only if the proposal is adopted</span><span data-s="cant_tell">Can't tell</span><span data-s="exempt">Exempt</span><span data-s="not_affected">Not affected</span></div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:16px}
+.att{border-left:4px solid var(--ok);padding:4px 0 4px 12px;margin:10px 0}.att.bad{border-color:var(--affected)}
+.att pre{white-space:pre-wrap;font:14px/1.5 "IBM Plex Sans",sans-serif;margin:6px 0 0}
+.v{color:var(--affected);font-size:14px;margin:4px 0}
+.gate{display:inline-block;font-size:14px;font-weight:600;padding:3px 10px;border-radius:99px;color:#fff;margin-bottom:8px}
+.gate.model{background:var(--ok)}.gate.repair{background:var(--fix)}.gate.facts,.gate.no_rule{background:var(--affected)}
+.final{white-space:pre-wrap;font-size:15px;line-height:1.55;margin:0}
+</style>
+<div class="steps">
+  <section class="panel"><h2>The model explains</h2><div id="drafts" class="hint">Each draft is read back and checked against code's lists.</div></section>
+  <section class="panel"><h2>What goes out</h2><div id="out" class="hint">Only an answer that passed, or code's own words.</div></section>
+</div>
+
+<style>
+.edit{margin-top:16px}
+.edit .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.edit table{width:100%;border-collapse:collapse}
+.edit td{padding:4px 4px 4px 0}.edit td input{width:100%}
+.edit th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:4px 4px 4px 0}
+@media(max-width:600px){.edit td input{font-size:16px}}
+</style>
+<section class="panel edit">
+  <h2>Break it: change a supplier's declaration</h2>
+  <div class="row"><select id="mat" aria-label="Material"></select><button type="button" id="addrow">Add a row</button><button type="button" id="resetmat">Reset this material</button><span class="hint" id="edited"></span></div>
+  <table><thead><tr><th>Substance</th><th>CAS</th><th>Concentration</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="hint">Try M01, the PVC in the shared power cord: change "0.5 %" to "0.05 %" and run again, and six products leave the affected list. Edits stay in this page.</p>
+</section>
+
+<p class="hint" style="margin-top:18px">Everything is fictional: the company, products, parts, suppliers and rules. The substances and CAS numbers are real. Nothing here is regulatory advice. Code: <a href="https://github.com/warrensmithd/whereused">github.com/warrensmithd/whereused</a></p>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LABEL = {affected: "Affected", pending: "If adopted", cant_tell: "Can't tell", exempt: "Exempt", not_affected: "Not affected"};
+const ORDER = ["affected", "pending", "cant_tell", "exempt", "not_affected"];
+const KEY = "whereused.edits";
+let cfg = null, edits = {};
+try { edits = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { edits = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(edits)); } catch (e) {} };
+
+async function call(name, body) {
+  if (window.WU) return window.WU.call(name, body);  // the claude.ai artifact runs whereused/api.py in the browser
+  const r = await fetch(`/api/${name}`, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body || {})});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error(j.error || `Request failed (${r.status})`);
+  return j;
+}
+const mat = id => cfg.materials.find(m => m.id === id);
+const rowsOf = id => edits[id] ?? mat(id).rows;
+
+function drawRows() {
+  const id = $("mat").value;
+  $("rows").innerHTML = rowsOf(id).map((r, i) => `<tr>${r.map((c, j) =>
+    `<td><input data-i="${i}" data-j="${j}" value="${esc(c)}" aria-label="${["Substance", "CAS", "Concentration"][j]} ${i + 1}"></td>`).join("")}</tr>`).join("")
+    || `<tr><td colspan="3" class="hint">${esc(mat(id).declaration === "none" ? "No declaration on file. Add rows to give it one." : "No rows.")}</td></tr>`;
+  $("edited").textContent = edits[id] ? "Edited" : "";
+}
+function drawCards(impacts) {
+  impacts = [...impacts].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status));
+  $("cards").innerHTML = impacts.map(i => {
+    const hits = i.findings.filter(f => f.status !== "below");
+    const fs = i.findings.map(f => `<div class="find" data-f="${esc(f.status)}"><b>${esc(f.component_name)}</b>${f.alternate_of ? " (alternate)" : ""}: ${esc(f.concentration ?? "no declaration")}
+      <div class="path">${esc(f.path.join(" › "))}</div></div>`).join("");
+    return `<div class="card" data-s="${esc(i.status)}"><div class="top"><span class="name">${esc(i.name)}</span><span class="chip">${esc(LABEL[i.status])}</span></div>
+      <p>${esc(i.reason)}</p>
+      ${i.status === "affected" && i.whole_product ? `<div class="contrast">Divided by the whole product it would be ${esc(i.whole_product)}, which is why the limit is per component.</div>` : ""}
+      ${i.findings.length ? `<details><summary>${i.findings.length} part${i.findings.length > 1 ? "s" : ""} checked${hits.length ? "" : ", all under"}</summary>${fs}</details>` : ""}</div>`;
+  }).join("");
+}
+function drawRule(id) {
+  const r = cfg.rules.find(x => x.id === id);
+  if (!r) { $("rule").style.display = "none"; return; }
+  $("rule").style.display = "block";
+  $("rule").innerHTML = `<h2>The model picked: ${esc(r.name)}</h2><div class="meta"><span class="tag ${esc(r.status)}">${esc(r.status)}</span>
+    <span>From ${esc(r.starts)}</span><span>Limit ${esc(r.limit)}</span></div><p>${esc(r.text)}</p>`;
+}
+
+$("chips").addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) { $("q").value = b.dataset.q; $("run").click(); } });
+$("mat").addEventListener("change", drawRows);
+$("rows").addEventListener("input", e => {
+  const t = e.target, id = $("mat").value;
+  if (!t.dataset.i) return;
+  const rows = rowsOf(id).map(r => [...r]);
+  rows[+t.dataset.i][+t.dataset.j] = t.value;
+  edits[id] = rows; save(); $("edited").textContent = "Edited";
+});
+$("addrow").addEventListener("click", () => { const id = $("mat").value; edits[id] = [...rowsOf(id).map(r => [...r]), ["", "", ""]]; save(); drawRows(); });
+$("resetmat").addEventListener("click", () => { delete edits[$("mat").value]; save(); drawRows(); });
+$("q").addEventListener("keydown", e => { if (e.key === "Enter") $("run").click(); });
+
+$("run").addEventListener("click", async () => {
+  $("run").disabled = true; $("status").textContent = "Working…";
+  const t0 = performance.now();
+  try {
+    const r = await call("run", {question: $("q").value, simulate: $("sim").value || null, edits});
+    drawRule(r.rule);
+    if (r.impacts) drawCards(r.impacts);
+    $("drafts").innerHTML = r.attempts.length ? r.attempts.map((a, i) => `<div class="att ${a.violations.length ? "bad" : ""}"><strong>Draft ${i + 1}</strong>${a.violations.length ? ", stopped" : ", passed"}
+      <pre>${esc(a.text)}</pre>${a.violations.map(v => `<div class="v">${esc(v.detail)}</div>`).join("")}</div>`).join("") : `<p class="hint">No draft: no rule matched.</p>`;
+    const label = {model: "Passed first time", repair: "Repaired once", facts: "Model failed twice: code's own words sent", no_rule: "No rule matched"}[r.source];
+    $("out").innerHTML = `<span class="gate ${esc(r.source)}">${esc(label)}</span><p class="final">${esc(r.answer)}</p>`;
+    $("status").textContent = `${((performance.now() - t0) / 1000).toFixed(1)} s${r.provider === "mock" ? ", offline mock" : ""}`;
+    if (r.provider === "mock" && window.WU) { $("prov").textContent = "Offline mock"; $("prov").classList.remove("live"); }
+  } catch (e) { $("status").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+  $("run").disabled = false;
+});
+
+function setup(c) {
+  cfg = c;
+  const live = cfg.provider !== "mock";
+  $("prov").textContent = live ? (cfg.provider_label || "Live model") : "Offline mock"; $("prov").classList.toggle("live", live);
+  $("chips").innerHTML = cfg.questions.map(q => `<button type="button" data-q="${esc(q.text)}">${esc(q.text)}</button>`).join("");
+  $("q").value = cfg.questions[0]?.text || "";
+  $("sim").innerHTML = `<option value="">None: let it explain</option>` + Object.entries(cfg.simulations).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
+  $("mat").innerHTML = cfg.materials.map(m => `<option value="${esc(m.id)}">${esc(m.id)} · ${esc(m.name)}</option>`).join("");
+  $("mat").value = "M01"; drawRows();
+}
+(async () => {
+  try {
+    const boot = document.getElementById("wu-boot");
+    if (boot) {
+      const b = JSON.parse(boot.textContent);
+      setup({...b.config, provider: window.claude && claude.use ? "claude" : "mock", provider_label: "Claude, on your account"});
+      drawRule(b.first.rule); drawCards(b.first.impacts);
+      if (window.WU && window.WU.ready) {
+        $("status").textContent = "Loading Python, about 10 MB on the first visit. Run works once it's ready.";
+        window.WU.ready.then(() => { $("status").textContent = "Ready. Press Run, or pick a question."; },
+                             e => { $("status").innerHTML = `<span class="err">Python didn't load: ${esc(e.message || e)}</span>`; });
+      }
+      return;
+    }
+    setup(await call("config", {}));
+    $("run").click();
+  } catch (e) { $("status").innerHTML = `<span class="err">${esc(e.message)}</span>`; $("prov").textContent = "Not loaded"; }
+})();
+}
+</script>
+</body>
+</html>
