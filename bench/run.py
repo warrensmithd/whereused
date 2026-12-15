@@ -29,6 +29,11 @@ QUESTIONS = yaml.safe_load((ROOT / "bench" / "questions.yaml").read_text())
 CAT = load()
 
 
+def use_catalog(directory: str | None) -> None:
+    global CAT
+    CAT = load(str(Path(directory).resolve())) if directory else load()
+
+
 def score(answer: str, rule: str) -> dict:
     p = pipeline.packet(rule, CAT)
     g = agate.check(answer, p, CAT)
@@ -64,14 +69,17 @@ def main() -> None:
     ap.add_argument("--provider")
     ap.add_argument("--mode", choices=["both", "pipeline", "raw"], default="both")
     ap.add_argument("--out")
+    ap.add_argument("--data", help="a catalog folder, such as bench/large from bench/scale.py")
     a = ap.parse_args()
+    use_catalog(a.data)
     llm = get_llm(a.provider)
     if llm.name == "mock":
         print("WARNING: provider is mock. The mock is always right, so these results measure nothing.\n"
               "Set WHEREUSED_PROVIDER=anthropic and ANTHROPIC_API_KEY to benchmark a real model.", flush=True)
     else:
         print(f"Provider: {llm.name} ({getattr(llm, 'model', '')})", flush=True)
-    out = Path(a.out or ROOT / "bench" / f"results-{date.today().isoformat()}.json")
+    suffix = f"-{len(CAT.products)}" if a.data else ""
+    out = Path(a.out or ROOT / "bench" / f"results-{date.today().isoformat()}{suffix}.json")
     modes = ["pipeline", "raw"] if a.mode == "both" else [a.mode]
     results, failures = [], 0
     for run in range(1, a.runs + 1):
@@ -92,9 +100,9 @@ def main() -> None:
                         sys.exit(1)
                     continue
                 f = res.get("final")
-                tag = f"{f['right']}/12 right, missed {f['missed'] or 'none'}" if f else f"rule {res.get('parsed_rule')}"
+                tag = f"{f['right']}/{len(f['per_product'])} right, missed {f['missed'] or 'none'}" if f else f"rule {res.get('parsed_rule')}"
                 print(f"run {run} {q['id']} {m:8} {tag}", flush=True)
-                out.write_text(json.dumps({"provider": llm.name, "model": getattr(llm, "model", None),
+                out.write_text(json.dumps({"provider": llm.name, "model": getattr(llm, "model", None), "data": a.data or "data", "products": len(CAT.products),
                                            "results": results}, indent=1, ensure_ascii=False))
     print(f"wrote {out}")
 

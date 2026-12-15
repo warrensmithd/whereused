@@ -58,7 +58,7 @@ def test_whole_product_dilution_number_is_allowed_for_contrast_only():
     assert "unsupported_number" in {v.kind for v in agate.check(a.replace("0.0099%", "0.01%"), p, CAT).violations}
 
 
-def test_wrong_date_is_caught():
+def test_wrong_date_is_caught_but_other_rule_dates_are_fine():
     p = pipeline.packet("R1", CAT)
     assert "wrong_date" in {v.kind for v in agate.check(pipeline.render_facts(p) + " It starts July 1, 2026.", p, CAT).violations}
 
@@ -69,3 +69,11 @@ def test_unknown_rule_question_gets_no_list():
         def complete(self, s, u):
             return '{"rule": "R9"}'
     assert pipeline.run("What about lead in paint?", Nope()).source == "no_rule"
+
+
+def test_source_numbers_allowed_computed_ones_refused():
+    # From the first real raw run: the model cited declaration figures (fine) and its own arithmetic (refused).
+    p = pipeline.packet("R1", CAT)
+    base = pipeline.render_facts(p)
+    assert agate.check(base + " The cord has 40 g of a compound with 0.5% DEHP. The amendment would start January 1, 2028.", p, CAT).passed
+    assert "unsupported_number" in {v.kind for v in agate.check(base + " That is 0.06 g of DEHP.", p, CAT).violations}

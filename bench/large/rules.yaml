@@ -1,0 +1,36 @@
+# Fictional rules. The patterns are real: a per-component substance limit with a spare-parts
+# exemption, a packaging limit on the sum of four heavy metals, and a proposal to extend the first rule.
+R1:
+  name: "Phthalate Restriction (fictional)"
+  status: final
+  starts: 2027-07-01
+  scope: component            # the limit applies to each component, not the whole product
+  substances: [{name: "Bis(2-ethylhexyl) phthalate (DEHP)", cas: 117-81-7}]
+  limit: {value: "0.1", unit: "%", each: true}
+  exemptions: [spare_parts]
+  text: >-
+    DEHP shall not be present at or above 0.1% by weight in any component of a product placed on the
+    market from July 1, 2027. This does not apply to spare parts for products placed on the market before that date.
+R2:
+  name: "Packaging Heavy Metals Limit (fictional)"
+  status: final
+  starts: 2026-01-01
+  scope: packaging
+  substances: [{name: Lead, cas: 7439-92-1}, {name: Cadmium, cas: 7440-43-9},
+               {name: Mercury, cas: 7439-97-6}, {name: "Chromium (VI)", cas: 18540-29-9}]
+  limit: {value: "100", unit: "ppm", each: false}   # the SUM of the four must stay below the limit
+  exemptions: []
+  text: >-
+    The combined concentration of lead, cadmium, mercury and hexavalent chromium in any packaging
+    component shall not reach 100 ppm by weight, from January 1, 2026.
+R3:
+  name: "Phthalate Restriction amendment (fictional)"
+  status: proposed
+  starts: 2028-01-01
+  amends: R1
+  scope: component
+  substances: [{name: "Dibutyl phthalate (DBP)", cas: 84-74-2}]
+  limit: {value: "0.1", unit: "%", each: true}
+  exemptions: [spare_parts]
+  text: >-
+    Proposed: extend the Phthalate Restriction to DBP at 0.1% by weight in any component, from January 1, 2028.

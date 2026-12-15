@@ -39,24 +39,38 @@ class AResult:
 
 
 def aliases(cat: Catalog) -> list[tuple[str, str]]:
-    """(alias, product id), longest first, so "kettle power cord" wins over "kettle"."""
+    """(alias, product id), longest first, so "kettle power cord" wins over "kettle".
+    An alias that could mean two products is dropped: only names that point one way are trusted."""
     out = []
     for pid, p in cat.products.items():
         base = re.sub(r"\(.*?\)", "", p.name).strip().lower()
         short = re.sub(r"\s+[\d.]+\s*(l|w|m)$", "", base).strip()
-        for a in {base, short, pid.lower()}:
-            out.append((a, pid))
+        out += [(base, pid), (short, pid), (pid.lower(), pid), (p.name.lower(), pid)]
+        code = re.search(r"\b[A-Z]{2}-\d{3}\b", p.name)
+        if code:
+            out.append((code[0].lower() + (" spare" if p.spare_part_for else ""), pid))
         words = short.split()
-        if len(words) > 1 and pid != "P10":
+        if len(words) > 1 and not code and pid != "P10":
             out.append((words[-1] if pid in ("P01", "P04") else " ".join(words[-2:]), pid))
-    out += [("spare", "P10"), ("drill", "P03"), ("charger", "P09"), ("hose", "P08"), ("grinder", "P06"),
-            ("mixer", "P07"), ("dryer", "P02"), ("heater", "P12")]
-    return sorted(set(out), key=lambda x: -len(x[0]))
+    core = {"spare": "P10", "drill": "P03", "charger": "P09", "hose": "P08", "grinder": "P06",
+            "mixer": "P07", "dryer": "P02", "heater": "P12"}
+    if len(cat.products) <= 20:
+        out += list(core.items())
+    owners: dict[str, set] = {}
+    for a, pid in out:
+        owners.setdefault(a, set()).add(pid)
+    return sorted({(a, pid) for a, pid in out if len(owners[a]) == 1}, key=lambda x: -len(x[0]))
+
+
+_AL_CACHE: dict[int, tuple] = {}
 
 
 def match(item: str, al: list[tuple[str, str]]) -> str | None:
-    s = item.lower()
-    if re.search(r"\bspare\b", s):
+    s = item.lower().strip()
+    exact = _AL_CACHE.setdefault(id(al), ({a: pid for a, pid in al},))[0]
+    if s in exact:
+        return exact[s]
+    if re.search(r"\bspare\b", s) and "p10" in exact and len(exact) < 200:
         return "P10"  # "spare kettle cord" must not match the kettle
     for a, pid in al:
         if re.search(rf"(?<![a-z0-9]){re.escape(a)}(?![a-z0-9])", s):
@@ -64,9 +78,16 @@ def match(item: str, al: list[tuple[str, str]]) -> str | None:
     return None
 
 
+_ALIASES: dict[int, list] = {}
+
+
+def _aliases_for(cat: Catalog) -> list[tuple[str, str]]:
+    return _ALIASES.setdefault(id(cat), aliases(cat))
+
+
 def read_lists(answer: str, cat: Catalog) -> tuple[dict[str, str], list[str], str | None, list[str]]:
     """Returns (product -> status said, unknown items, the list that holds "all others", duplicates)."""
-    al = aliases(cat)
+    al = _aliases_for(cat)
     said: dict[str, str] = {}
     unknown, dupes = [], []
     rest = None
@@ -117,14 +138,17 @@ def check(answer: str, p: dict, cat: Catalog) -> AResult:
     for item in unknown:
         r.violations.append(AViolation("unknown_product", f"\"{item}\" is not a product in the catalog."))
 
+    # Numbers and dates may come from code's facts or straight from the source data (the catalog, the
+    # declarations, any rule). A number the model computed itself, like a gram figure, is still refused.
     blob = json.dumps(p, ensure_ascii=False)
-    ok = {d for d in (_dec(n) for n in re.findall(r"\d+(?:\.\d+)?", blob)) if d is not None} | ALWAYS
+    source = blob + cat.source_text() + " ".join(r.starts.strftime("%B %-d, %Y") for r in cat.rules.values())
+    ok = {d for d in (_dec(n) for n in re.findall(r"\d+(?:\.\d+)?", source)) if d is not None} | ALWAYS
     for m in NUM.finditer(answer):
         v = _dec(m[1])
         if v is not None and v not in ok:
             r.violations.append(AViolation("unsupported_number", f"The answer says \"{m[0]}\"; the facts give no such value."))
     for m in DATE.finditer(answer):
-        if m[0] not in blob:
+        if m[0] not in source:
             r.violations.append(AViolation("wrong_date", f"The answer gives {m[0]}; the rule starts {p['rule']['starts']}."))
     if p["rule"]["status"] != "final" and "propos" not in answer.lower():
         r.violations.append(AViolation("proposal_unnamed", "The rule is only proposed, and the answer must say so."))

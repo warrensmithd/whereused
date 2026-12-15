@@ -15,7 +15,7 @@ LABEL = {"affected": "Affected", "pending": "Pending", "cant_tell": "Can't tell"
 
 def main(path: str) -> None:
     data = json.loads(Path(path).read_text())
-    cat = load()
+    cat = load(str((Path(path).resolve().parent.parent / data["data"]).resolve())) if data.get("data", "data") != "data" else load()
     rs = [r for r in data["results"] if "error" not in r and "final" in r]
     print(f"# Whereused benchmark: {data['provider']} {data.get('model') or ''}\n")
     print("| Setup | Products in the right list | Answers with a miss |\n| --- | --- | --- |")
@@ -23,8 +23,20 @@ def main(path: str) -> None:
                              ("pipeline", "final", "Pipeline, gated (final answer)"), ("raw", "final", "Raw: model works it out")]:
         xs = [r[key] for r in rs if r["mode"] == mode and key in r]
         if xs:
-            print(f"| {label} | {sum(x['right'] for x in xs)} of {12 * len(xs)} | {sum(bool(x['missed']) for x in xs)} of {len(xs)} |")
+            total = sum(len(x["per_product"]) for x in xs)
+            missed = sum(len(x["missed"]) for x in xs)
+            print(f"| {label} | {sum(x['right'] for x in xs)} of {total} | {sum(bool(x['missed']) for x in xs)} of {len(xs)} ({missed} products missed) |")
     raw = [r for r in rs if r["mode"] == "raw"]
+    if raw and len(cat.products) > 20:
+        print("\n## Raw errors by trap\n")
+        c = Counter()
+        for r in raw:
+            for pid, v in r["final"]["per_product"].items():
+                if v["said"] != v["truth"]:
+                    c[(r["question"], LABEL[v["truth"]], LABEL[v["said"]])] += 1
+        for (q, t, s_), n in sorted(c.items()):
+            print(f"- {q}: truth {t}, said {s_}: {n}")
+        raw = []
     if raw:
         print("\n## Raw, product by product (what it said, each run)\n")
         by = defaultdict(lambda: defaultdict(list))

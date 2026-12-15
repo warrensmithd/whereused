@@ -22,7 +22,7 @@ class AnthropicLLM:
         self.model = model or os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5")
 
     def complete(self, system: str, user: str) -> str:
-        msg = self.client.messages.create(model=self.model, max_tokens=4000, system=system,
+        msg = self.client.messages.create(model=self.model, max_tokens=16000, system=system,
                                           messages=[{"role": "user", "content": user}])
         return "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()
 

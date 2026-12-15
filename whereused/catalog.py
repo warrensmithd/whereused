@@ -103,6 +103,11 @@ class Catalog:
     parts: dict[str, Part]
     products: dict[str, Product]
     rules: dict[str, Rule]
+    directory: Path = DATA
+
+    def source_text(self) -> str:
+        """The raw data files, as a person would read them."""
+        return "\n".join((self.directory / f).read_text() for f in ("rules.yaml", "catalog.yaml", "materials.yaml"))
 
 
 @lru_cache
@@ -128,7 +133,7 @@ def load(directory: str | None = None) -> Catalog:
                         tuple((s["name"], s["cas"]) for s in v["substances"]), lim,
                         f"{v['limit']['value']} {v['limit']['unit']}".replace(" %", "%"), v["limit"]["each"],
                         tuple(v.get("exemptions", [])), v["text"], v.get("amends"))
-    c = Catalog(mats, parts, products, rules)
+    c = Catalog(mats, parts, products, rules, d)
     _check(c)
     return c
 

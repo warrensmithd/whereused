@@ -186,7 +186,6 @@ async def run_async(question: str, complete, simulate_kind: str | None = None, c
 def raw_prompt(question: str, cat: Catalog | None = None) -> str:
     """Everything a person would have: the rule texts, the catalog and the declarations, as printed."""
     cat = cat or load()
-    from .catalog import DATA
     return (f"Question: {question}\n\n<rules>\n{rule_menu(cat)}\n</rules>\n\n"
-            f"<catalog>\n{(DATA / 'catalog.yaml').read_text()}\n</catalog>\n\n"
-            f"<declarations>\n{(DATA / 'materials.yaml').read_text()}\n</declarations>")
+            f"<catalog>\n{(cat.directory / 'catalog.yaml').read_text()}\n</catalog>\n\n"
+            f"<declarations>\n{(cat.directory / 'materials.yaml').read_text()}\n</declarations>")
