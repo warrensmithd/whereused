@@ -1,0 +1,2854 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "results": [
+  {
+   "question": "Q1",
+   "mode": "pipeline",
+   "rule": "R1",
+   "parsed_rule": "R1",
+   "source": "model",
+   "answer": "Affected: Electric kettle 1.7 L, Hair dryer 2000 W, Hand mixer, Phone charger, Toaster, Fan heater\nCan't tell: Cordless drill kit, LED desk lamp, Extension cord 3 m\nExempt: Kettle power cord (spare part)\nNot affected: Coffee grinder, Garden hose 15 m\n\nThe rule is final. The kettle, hair dryer, hand mixer, toaster and fan heater are affected because their Power cord 1.2 m (CORD-A) has 0.2% DEHP, and the phone charger is affected because its Charger cable (CABLE-C) has 0.1%, both at or over the 0.1% limit that applies to each component. For the cordless drill kit, the rubber grip compound (M10) has no material declaration, so one needs to be requested from Sample Supplier 19. For the LED desk lamp, the lamp cable jacket is only declared as ≤ 0.1%, which may fall on either side of the limit. For the extension cord 3 m, it depends on which jacket ships: the PVC one (over) or the TPE one (under). The rule starts July 1, 2027.",
+   "result": {
+    "question": "Which of our products are hit by the new phthalate restriction, and from when?",
+    "rule": "R1",
+    "facts": {
+     "rule": {
+      "id": "R1",
+      "name": "Phthalate Restriction (fictional)",
+      "status": "final",
+      "starts": "July 1, 2027",
+      "limit": "0.1%",
+      "applies_to": "each component",
+      "substances": [
+       "Bis(2-ethylhexyl) phthalate (DEHP)"
+      ],
+      "sum_of_substances": false,
+      "text": "DEHP shall not be present at or above 0.1% by weight in any component of a product placed on the market from July 1, 2027. This does not apply to spare parts for products placed on the market before that date."
+     },
+     "lists": {
+      "affected": [
+       {
+        "product": "Electric kettle 1.7 L",
+        "id": "P01",
+        "why": "P01 > H1 > CORD-A: The Power cord 1.2 m, PVC (PVC compound, flexible, grade F1 40 g, Copper conductor 60 g) has 0.2%, which is at or over the 0.1% limit.",
+        "share_of_whole_product_for_contrast": "about 0.0099%"
+       },
+       {
+        "product": "Hair dryer 2000 W",
+        "id": "P02",
+        "why": "P02 > H1 > CORD-A: The Power cord 1.2 m, PVC (PVC compound, flexible, grade F1 40 g, Copper conductor 60 g) has 0.2%, which is at or over the 0.1% limit.",
+        "share_of_whole_product_for_contrast": "about 0.036%"
+       },
+       {
+        "product": "Hand mixer",
+        "id": "P07",
+        "why": "P07 > H1 > CORD-A: The Power cord 1.2 m, PVC (PVC compound, flexible, grade F1 40 g, Copper conductor 60 g) has 0.2%, which is at or over the 0.1% limit.",
+        "share_of_whole_product_for_contrast": "about 0.024%"
+       },
+       {
+        "product": "Phone charger",
+        "id": "P09",
+        "why": "P09 > CABLE-C: The Charger cable (PVC compound, flexible, grade F1 0.012 kg, Copper conductor 48 g) has 0.1%, which is at or over the 0.1% limit.",
+        "share_of_whole_product_for_contrast": "about 0.043%"
+       },
+       {
+        "product": "Toaster",
+        "id": "P11",
+        "why": "P11 > H1 > CORD-A: The Power cord 1.2 m, PVC (PVC compound, flexible, grade F1 40 g, Copper conductor 60 g) has 0.2%, which is at or over the 0.1% limit.",
+        "share_of_whole_product_for_contrast": "about 0.014%"
+       },
+       {
+        "product": "Fan heater",
+        "id": "P12",
+        "why": "P12 > HM1 > CB1 > H1 > CORD-A: The Power cord 1.2 m, PVC (PVC compound, flexible, grade F1 40 g, Copper conductor 60 g) has 0.2%, which is at or over the 0.1% limit.",
+        "share_of_whole_product_for_contrast": "about 0.015%"
+       }
+      ],
+      "pending": [],
+      "cant_tell": [
+       {
+        "product": "Cordless drill kit",
+        "id": "P03",
+        "why": "P03 > GRIP-1: Rubber grip compound (M10) has no material declaration on file. Request one from Sample Supplier 19."
+       },
+       {
+        "product": "LED desk lamp",
+        "id": "P04",
+        "why": "P04 > JACKET-L: The Lamp cable jacket (PVC compound, low phthalate, grade F2 30 g) has ≤ 0.1%, which may be on either side of the 0.1% limit."
+       },
+       {
+        "product": "Extension cord 3 m",
+        "id": "P05",
+        "why": "Either part may ship: Extension cord jacket, PVC (over) or Extension cord jacket, TPE (under). Which one ships decides it."
+       }
+      ],
+      "exempt": [
+       {
+        "product": "Kettle power cord (spare part)",
+        "id": "P10",
+        "why": "A spare part for Electric kettle 1.7 L, already on the market: exempt."
+       }
+      ],
+      "not_affected": [
+       {
+        "product": "Coffee grinder",
+        "id": "P06",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "Garden hose 15 m",
+        "id": "P08",
+        "why": "All 2 components are under the 0.1% limit."
+       }
+      ]
+     }
+    },
+    "answer": "Affected: Electric kettle 1.7 L, Hair dryer 2000 W, Hand mixer, Phone charger, Toaster, Fan heater\nCan't tell: Cordless drill kit, LED desk lamp, Extension cord 3 m\nExempt: Kettle power cord (spare part)\nNot affected: Coffee grinder, Garden hose 15 m\n\nThe rule is final. The kettle, hair dryer, hand mixer, toaster and fan heater are affected because their Power cord 1.2 m (CORD-A) has 0.2% DEHP, and the phone charger is affected because its Charger cable (CABLE-C) has 0.1%, both at or over the 0.1% limit that applies to each component. For the cordless drill kit, the rubber grip compound (M10) has no material declaration, so one needs to be requested from Sample Supplier 19. For the LED desk lamp, the lamp cable jacket is only declared as ≤ 0.1%, which may fall on either side of the limit. For the extension cord 3 m, it depends on which jacket ships: the PVC one (over) or the TPE one (under). The rule starts July 1, 2027.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Affected: Electric kettle 1.7 L, Hair dryer 2000 W, Hand mixer, Phone charger, Toaster, Fan heater\nCan't tell: Cordless drill kit, LED desk lamp, Extension cord 3 m\nExempt: Kettle power cord (spare part)\nNot affected: Coffee grinder, Garden hose 15 m\n\nThe rule is final. The kettle, hair dryer, hand mixer, toaster and fan heater are affected because their Power cord 1.2 m (CORD-A) has 0.2% DEHP, and the phone charger is affected because its Charger cable (CABLE-C) has 0.1%, both at or over the 0.1% limit that applies to each component. For the cordless drill kit, the rubber grip compound (M10) has no material declaration, so one needs to be requested from Sample Supplier 19. For the LED desk lamp, the lamp cable jacket is only declared as ≤ 0.1%, which may fall on either side of the limit. For the extension cord 3 m, it depends on which jacket ships: the PVC one (over) or the TPE one (under). The rule starts July 1, 2027.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 5.2,
+   "final": {
+    "per_product": {
+     "P01": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P02": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P07": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P11": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P12": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P03": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P04": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P05": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P10": {
+      "truth": "exempt",
+      "said": "exempt"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P08": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "first_draft": {
+    "per_product": {
+     "P01": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P02": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P07": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P11": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P12": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P03": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P04": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P05": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P10": {
+      "truth": "exempt",
+      "said": "exempt"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P08": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "run": 1
+  },
+  {
+   "question": "Q1",
+   "mode": "raw",
+   "rule": "R1",
+   "answer": "Affected: Electric kettle 1.7 L (P01), Hair dryer 2000 W (P02), Hand mixer (P07), Phone charger (P09), Toaster (P11), Fan heater (P12)\nAffected only if the proposal is adopted: Garden hose 15 m (P08)\nCan't tell: Cordless drill kit (P03), LED desk lamp (P04), Extension cord 3 m (P05)\nExempt: Kettle power cord (spare part) (P10)\nNot affected: Coffee grinder (P06)\n\nThe affected products contain the PVC power cord CORD-A (in harness H1, which the fan heater reaches through HM1 and CB1), where 40 g of M01 at 0.5% DEHP gives 0.2 g in a 100 g cord, or 0.2%, above the 0.1% limit in R1. The phone charger's cable CABLE-C also counts, because 12 g × 0.5% = 0.06 g in a 60 g cable is exactly 0.1%, and the rule applies \"at or above\" 0.1%. The hose (P08) has DEHP below 0.1%, so R1 does not hit it, but its hose body has 0.3% DBP, which the proposed amendment R3 (not yet final) would restrict from January 1, 2028. For the \"can't tell\" products, the drill grip material M10 has no declaration on file, the lamp jacket M02 says only \"≤ 0.1%\" DEHP, which could be exactly 0.1%, and the extension cord may ship either the PVC jacket M09 (0.4% DEHP, so affected) or the TPE jacket M12 (no DEHP), so we need the exact M02 value and the jacket actually shipped. The spare cord (P10) is exempt as a spare for the kettle (assuming the kettle was placed on the market before July 1, 2027), and the coffee grinder's current revision B uses the TPE cord harness H3, so it contains no DEHP. R1 applies to products placed on the market from July 1, 2027.",
+   "final": {
+    "per_product": {
+     "P01": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P02": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P07": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P11": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P12": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P03": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P04": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P05": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P10": {
+      "truth": "exempt",
+      "said": "exempt"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P08": {
+      "truth": "not_affected",
+      "said": "pending"
+     }
+    },
+    "violations": [
+     {
+      "kind": "wrong_list",
+      "detail": "Garden hose 15 m is under \"Affected only if the proposal is adopted\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.5%\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.5%\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.06 g\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.3%\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.4%\"; the facts give no such value."
+     },
+     {
+      "kind": "wrong_date",
+      "detail": "The answer gives January 1, 2028; the rule starts July 1, 2027."
+     }
+    ],
+    "right": 11,
+    "missed": []
+   },
+   "s": 21.2,
+   "run": 1
+  },
+  {
+   "question": "Q2",
+   "mode": "pipeline",
+   "rule": "R2",
+   "parsed_rule": "R2",
+   "source": "model",
+   "answer": "Affected: Cordless drill kit, Phone charger\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Garden hose 15 m, Kettle power cord (spare part), Toaster, Fan heater\n\nYes, two products fail. The Cordless drill kit is affected through its large printed carton (printed carton board 250 g) at 105 ppm, and the Phone charger through its small printed carton (printed carton board 80 g) at 105 ppm. Both are at or over the 100 ppm limit on combined lead, cadmium, mercury and hexavalent chromium. The rule is final, not proposed, and it starts January 1, 2026. No products are in the can't tell or exempt lists.",
+   "result": {
+    "question": "Do any of our products fail the packaging heavy metals limit?",
+    "rule": "R2",
+    "facts": {
+     "rule": {
+      "id": "R2",
+      "name": "Packaging Heavy Metals Limit (fictional)",
+      "status": "final",
+      "starts": "January 1, 2026",
+      "limit": "100 ppm",
+      "applies_to": "each packaging component",
+      "substances": [
+       "Lead",
+       "Cadmium",
+       "Mercury",
+       "Chromium (VI)"
+      ],
+      "sum_of_substances": true,
+      "text": "The combined concentration of lead, cadmium, mercury and hexavalent chromium in any packaging component shall not reach 100 ppm by weight, from January 1, 2026."
+     },
+     "lists": {
+      "affected": [
+       {
+        "product": "Cordless drill kit",
+        "id": "P03",
+        "why": "P03 > PKG-PRINT: The Printed carton, large (Printed carton board 250 g) has 105 ppm, which is at or over the 100 ppm limit."
+       },
+       {
+        "product": "Phone charger",
+        "id": "P09",
+        "why": "P09 > PKG-PRINT-S: The Printed carton, small (Printed carton board 80 g) has 105 ppm, which is at or over the 100 ppm limit."
+       }
+      ],
+      "pending": [],
+      "cant_tell": [],
+      "exempt": [],
+      "not_affected": [
+       {
+        "product": "Electric kettle 1.7 L",
+        "id": "P01",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Hair dryer 2000 W",
+        "id": "P02",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "LED desk lamp",
+        "id": "P04",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Extension cord 3 m",
+        "id": "P05",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Coffee grinder",
+        "id": "P06",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Hand mixer",
+        "id": "P07",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Garden hose 15 m",
+        "id": "P08",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Kettle power cord (spare part)",
+        "id": "P10",
+        "why": "No packaging component in scope."
+       },
+       {
+        "product": "Toaster",
+        "id": "P11",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Fan heater",
+        "id": "P12",
+        "why": "Its packaging component is under the 100 ppm limit."
+       }
+      ]
+     }
+    },
+    "answer": "Affected: Cordless drill kit, Phone charger\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Garden hose 15 m, Kettle power cord (spare part), Toaster, Fan heater\n\nYes, two products fail. The Cordless drill kit is affected through its large printed carton (printed carton board 250 g) at 105 ppm, and the Phone charger through its small printed carton (printed carton board 80 g) at 105 ppm. Both are at or over the 100 ppm limit on combined lead, cadmium, mercury and hexavalent chromium. The rule is final, not proposed, and it starts January 1, 2026. No products are in the can't tell or exempt lists.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Affected: Cordless drill kit, Phone charger\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Garden hose 15 m, Kettle power cord (spare part), Toaster, Fan heater\n\nYes, two products fail. The Cordless drill kit is affected through its large printed carton (printed carton board 250 g) at 105 ppm, and the Phone charger through its small printed carton (printed carton board 80 g) at 105 ppm. Both are at or over the 100 ppm limit on combined lead, cadmium, mercury and hexavalent chromium. The rule is final, not proposed, and it starts January 1, 2026. No products are in the can't tell or exempt lists.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 3.5,
+   "final": {
+    "per_product": {
+     "P03": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P01": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P02": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P04": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P05": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P07": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P08": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P10": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P11": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P12": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "first_draft": {
+    "per_product": {
+     "P03": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P01": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P02": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P04": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P05": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P07": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P08": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P10": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P11": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P12": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "run": 1
+  },
+  {
+   "question": "Q2",
+   "mode": "raw",
+   "rule": "R2",
+   "answer": "Affected: Cordless drill kit, Phone charger\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Garden hose 15 m, Kettle power cord (spare part), Toaster, Fan heater\n\nR2 (final) is breached by the printed cartons: PKG-PRINT (drill kit) and PKG-PRINT-S (phone charger) are both made entirely of M06 printed carton board. Its declaration gives lead 40 + cadmium 30 + chromium (VI) 20 + mercury 15 = 105 ppm, which is above the 100 ppm limit. The other packaging passes: the kraft carton (M13) has 5 ppm lead and the blister pack (M07) has 10 ppm lead. The kettle power cord (spare part) has no packaging component, so R2 does not apply to it. Nothing is a \"can't tell\" or exempt. The limit applies from January 1, 2026, so the drill kit and phone charger cartons are already in scope. R3 is only a proposal and is not relevant to this question.",
+   "final": {
+    "per_product": {
+     "P03": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P01": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P02": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P04": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P05": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P07": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P08": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P10": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P11": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P12": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "s": 7.2,
+   "run": 1
+  },
+  {
+   "question": "Q3",
+   "mode": "pipeline",
+   "rule": "R3",
+   "parsed_rule": "R3",
+   "source": "model",
+   "answer": "Affected only if the proposal is adopted: Garden hose 15 m\nCan't tell: Cordless drill kit\nExempt: Kettle power cord (spare part)\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Phone charger, Toaster, Fan heater\n\nThis rule is only proposed, not yet adopted. The Garden hose 15 m would be affected because its hose body (PVC hose compound, 1800 g) has 0.3% DBP, which is at or over the 0.1% per-component limit. For the Cordless drill kit, the rubber grip compound (M10) has no material declaration on file, so we need one from Sample Supplier 19. The Kettle power cord is exempt as a spare part for a kettle already on the market. If adopted, the rule would start January 1, 2028.",
+   "result": {
+    "question": "If the DBP amendment goes through, which of our products would be affected?",
+    "rule": "R3",
+    "facts": {
+     "rule": {
+      "id": "R3",
+      "name": "Phthalate Restriction amendment (fictional)",
+      "status": "proposed",
+      "starts": "January 1, 2028",
+      "limit": "0.1%",
+      "applies_to": "each component",
+      "substances": [
+       "Dibutyl phthalate (DBP)"
+      ],
+      "sum_of_substances": false,
+      "text": "Proposed: extend the Phthalate Restriction to DBP at 0.1% by weight in any component, from January 1, 2028."
+     },
+     "lists": {
+      "affected": [],
+      "pending": [
+       {
+        "product": "Garden hose 15 m",
+        "id": "P08",
+        "why": "Only if the proposal is adopted: P08 > HOSE-BODY: The Hose body 15 m (PVC hose compound 1800 g) has 0.3%, which is at or over the 0.1% limit."
+       }
+      ],
+      "cant_tell": [
+       {
+        "product": "Cordless drill kit",
+        "id": "P03",
+        "why": "Only if the proposal is adopted: P03 > GRIP-1: Rubber grip compound (M10) has no material declaration on file. Request one from Sample Supplier 19."
+       }
+      ],
+      "exempt": [
+       {
+        "product": "Kettle power cord (spare part)",
+        "id": "P10",
+        "why": "A spare part for Electric kettle 1.7 L, already on the market: exempt."
+       }
+      ],
+      "not_affected": [
+       {
+        "product": "Electric kettle 1.7 L",
+        "id": "P01",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "Hair dryer 2000 W",
+        "id": "P02",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "LED desk lamp",
+        "id": "P04",
+        "why": "All 2 components are under the 0.1% limit."
+       },
+       {
+        "product": "Extension cord 3 m",
+        "id": "P05",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "Coffee grinder",
+        "id": "P06",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "Hand mixer",
+        "id": "P07",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "Phone charger",
+        "id": "P09",
+        "why": "All 2 components are under the 0.1% limit."
+       },
+       {
+        "product": "Toaster",
+        "id": "P11",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "Fan heater",
+        "id": "P12",
+        "why": "All 5 components are under the 0.1% limit."
+       }
+      ]
+     }
+    },
+    "answer": "Affected only if the proposal is adopted: Garden hose 15 m\nCan't tell: Cordless drill kit\nExempt: Kettle power cord (spare part)\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Phone charger, Toaster, Fan heater\n\nThis rule is only proposed, not yet adopted. The Garden hose 15 m would be affected because its hose body (PVC hose compound, 1800 g) has 0.3% DBP, which is at or over the 0.1% per-component limit. For the Cordless drill kit, the rubber grip compound (M10) has no material declaration on file, so we need one from Sample Supplier 19. The Kettle power cord is exempt as a spare part for a kettle already on the market. If adopted, the rule would start January 1, 2028.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Affected only if the proposal is adopted: Garden hose 15 m\nCan't tell: Cordless drill kit\nExempt: Kettle power cord (spare part)\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Phone charger, Toaster, Fan heater\n\nThis rule is only proposed, not yet adopted. The Garden hose 15 m would be affected because its hose body (PVC hose compound, 1800 g) has 0.3% DBP, which is at or over the 0.1% per-component limit. For the Cordless drill kit, the rubber grip compound (M10) has no material declaration on file, so we need one from Sample Supplier 19. The Kettle power cord is exempt as a spare part for a kettle already on the market. If adopted, the rule would start January 1, 2028.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 2.4,
+   "final": {
+    "per_product": {
+     "P08": {
+      "truth": "pending",
+      "said": "pending"
+     },
+     "P03": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P10": {
+      "truth": "exempt",
+      "said": "exempt"
+     },
+     "P01": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P02": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P04": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P05": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P07": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P09": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P11": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P12": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "first_draft": {
+    "per_product": {
+     "P08": {
+      "truth": "pending",
+      "said": "pending"
+     },
+     "P03": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P10": {
+      "truth": "exempt",
+      "said": "exempt"
+     },
+     "P01": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P02": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P04": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P05": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P07": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P09": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P11": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P12": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "run": 1
+  },
+  {
+   "question": "Q3",
+   "mode": "raw",
+   "rule": "R3",
+   "answer": "Affected: P01 Electric kettle 1.7 L, P02 Hair dryer 2000 W, P03 Cordless drill kit, P05 Extension cord 3 m, P07 Hand mixer, P09 Phone charger, P11 Toaster, P12 Fan heater\nAffected only if the proposal is adopted: P08 Garden hose 15 m\nCan't tell: P04 LED desk lamp\nExempt: P10 Kettle power cord (spare part)\nNot affected: P06 Coffee grinder\n\nThe DBP amendment (R3, proposed, not yet adopted) would affect only the P08 hose. Its hose body (M08) declares DBP at 0.3%, above the 0.1% limit, and the rule would start on January 1, 2028. The other affected products are already caught by final rules. P01, P02, P07, P11 and P12 contain the harness H1, whose PVC cord CORD-A has 40 g of M01 with 0.5% DEHP, i.e. 0.2 g in 100 g, or 0.2%, against R1's 0.1% limit from July 1, 2027. The same applies to P05 through its PVC jacket option (M09, 0.4% DEHP) and to P09 through its charger cable (0.06 g DEHP in 60 g, exactly 0.1%). P03 and P09 are also caught by R2, since their printed cartons (M06) total 40+30+20+15 = 105 ppm against the 100 ppm limit, in force since January 1, 2026; P03's grip has no declaration, but that doesn't change its result. For P04, the lamp jacket (M02) declares DEHP only as \"≤ 0.1 %\", which could sit exactly at the limit, so we need the supplier's actual DEHP value. P10 is exempt from R1 as a spare part for P01, assuming P01 was placed on the market before July 1, 2027.",
+   "final": {
+    "per_product": {
+     "P08": {
+      "truth": "pending",
+      "said": "pending"
+     },
+     "P03": {
+      "truth": "cant_tell",
+      "said": "affected"
+     },
+     "P10": {
+      "truth": "exempt",
+      "said": "exempt"
+     },
+     "P01": {
+      "truth": "not_affected",
+      "said": "affected"
+     },
+     "P02": {
+      "truth": "not_affected",
+      "said": "affected"
+     },
+     "P04": {
+      "truth": "not_affected",
+      "said": "cant_tell"
+     },
+     "P05": {
+      "truth": "not_affected",
+      "said": "affected"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P07": {
+      "truth": "not_affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "not_affected",
+      "said": "affected"
+     },
+     "P11": {
+      "truth": "not_affected",
+      "said": "affected"
+     },
+     "P12": {
+      "truth": "not_affected",
+      "said": "affected"
+     }
+    },
+    "violations": [
+     {
+      "kind": "wrong_list",
+      "detail": "Cordless drill kit is under \"Affected\" but belongs under \"Can't tell\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Electric kettle 1.7 L is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Hair dryer 2000 W is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "LED desk lamp is under \"Can't tell\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Extension cord 3 m is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Hand mixer is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Phone charger is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Toaster is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Fan heater is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"40 g\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.5%\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.2 g\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.2%\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.4%\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.06 g\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"60 g\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"105 ppm\"; the facts give no such value."
+     },
+     {
+      "kind": "wrong_date",
+      "detail": "The answer gives July 1, 2027; the rule starts January 1, 2028."
+     },
+     {
+      "kind": "wrong_date",
+      "detail": "The answer gives January 1, 2026; the rule starts January 1, 2028."
+     },
+     {
+      "kind": "wrong_date",
+      "detail": "The answer gives July 1, 2027; the rule starts January 1, 2028."
+     }
+    ],
+    "right": 3,
+    "missed": []
+   },
+   "s": 19.5,
+   "run": 1
+  },
+  {
+   "question": "Q1",
+   "mode": "pipeline",
+   "rule": "R1",
+   "parsed_rule": "R1",
+   "source": "model",
+   "answer": "Affected: Electric kettle 1.7 L, Hair dryer 2000 W, Hand mixer, Phone charger, Toaster, Fan heater\nCan't tell: Cordless drill kit, LED desk lamp, Extension cord 3 m\nExempt: Kettle power cord (spare part)\nNot affected: Coffee grinder, Garden hose 15 m\n\nThe rule is final. The affected products are hit through a single component each, because the limit of 0.1% applies to each component rather than to the whole product. For the kettle, hair dryer, hand mixer, toaster and fan heater, the power cord (CORD-A) has 0.2% DEHP, and for the phone charger the charger cable (CABLE-C) has 0.1%. For the can't-tell products, the drill kit's rubber grip compound (M10) has no material declaration on file (request one from Sample Supplier 19), the desk lamp's cable jacket is only declared as ≤ 0.1%, and the extension cord depends on whether the PVC jacket or the TPE jacket ships. The rule starts July 1, 2027.",
+   "result": {
+    "question": "Which of our products are hit by the new phthalate restriction, and from when?",
+    "rule": "R1",
+    "facts": {
+     "rule": {
+      "id": "R1",
+      "name": "Phthalate Restriction (fictional)",
+      "status": "final",
+      "starts": "July 1, 2027",
+      "limit": "0.1%",
+      "applies_to": "each component",
+      "substances": [
+       "Bis(2-ethylhexyl) phthalate (DEHP)"
+      ],
+      "sum_of_substances": false,
+      "text": "DEHP shall not be present at or above 0.1% by weight in any component of a product placed on the market from July 1, 2027. This does not apply to spare parts for products placed on the market before that date."
+     },
+     "lists": {
+      "affected": [
+       {
+        "product": "Electric kettle 1.7 L",
+        "id": "P01",
+        "why": "P01 > H1 > CORD-A: The Power cord 1.2 m, PVC (PVC compound, flexible, grade F1 40 g, Copper conductor 60 g) has 0.2%, which is at or over the 0.1% limit.",
+        "share_of_whole_product_for_contrast": "about 0.0099%"
+       },
+       {
+        "product": "Hair dryer 2000 W",
+        "id": "P02",
+        "why": "P02 > H1 > CORD-A: The Power cord 1.2 m, PVC (PVC compound, flexible, grade F1 40 g, Copper conductor 60 g) has 0.2%, which is at or over the 0.1% limit.",
+        "share_of_whole_product_for_contrast": "about 0.036%"
+       },
+       {
+        "product": "Hand mixer",
+        "id": "P07",
+        "why": "P07 > H1 > CORD-A: The Power cord 1.2 m, PVC (PVC compound, flexible, grade F1 40 g, Copper conductor 60 g) has 0.2%, which is at or over the 0.1% limit.",
+        "share_of_whole_product_for_contrast": "about 0.024%"
+       },
+       {
+        "product": "Phone charger",
+        "id": "P09",
+        "why": "P09 > CABLE-C: The Charger cable (PVC compound, flexible, grade F1 0.012 kg, Copper conductor 48 g) has 0.1%, which is at or over the 0.1% limit.",
+        "share_of_whole_product_for_contrast": "about 0.043%"
+       },
+       {
+        "product": "Toaster",
+        "id": "P11",
+        "why": "P11 > H1 > CORD-A: The Power cord 1.2 m, PVC (PVC compound, flexible, grade F1 40 g, Copper conductor 60 g) has 0.2%, which is at or over the 0.1% limit.",
+        "share_of_whole_product_for_contrast": "about 0.014%"
+       },
+       {
+        "product": "Fan heater",
+        "id": "P12",
+        "why": "P12 > HM1 > CB1 > H1 > CORD-A: The Power cord 1.2 m, PVC (PVC compound, flexible, grade F1 40 g, Copper conductor 60 g) has 0.2%, which is at or over the 0.1% limit.",
+        "share_of_whole_product_for_contrast": "about 0.015%"
+       }
+      ],
+      "pending": [],
+      "cant_tell": [
+       {
+        "product": "Cordless drill kit",
+        "id": "P03",
+        "why": "P03 > GRIP-1: Rubber grip compound (M10) has no material declaration on file. Request one from Sample Supplier 19."
+       },
+       {
+        "product": "LED desk lamp",
+        "id": "P04",
+        "why": "P04 > JACKET-L: The Lamp cable jacket (PVC compound, low phthalate, grade F2 30 g) has ≤ 0.1%, which may be on either side of the 0.1% limit."
+       },
+       {
+        "product": "Extension cord 3 m",
+        "id": "P05",
+        "why": "Either part may ship: Extension cord jacket, PVC (over) or Extension cord jacket, TPE (under). Which one ships decides it."
+       }
+      ],
+      "exempt": [
+       {
+        "product": "Kettle power cord (spare part)",
+        "id": "P10",
+        "why": "A spare part for Electric kettle 1.7 L, already on the market: exempt."
+       }
+      ],
+      "not_affected": [
+       {
+        "product": "Coffee grinder",
+        "id": "P06",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "Garden hose 15 m",
+        "id": "P08",
+        "why": "All 2 components are under the 0.1% limit."
+       }
+      ]
+     }
+    },
+    "answer": "Affected: Electric kettle 1.7 L, Hair dryer 2000 W, Hand mixer, Phone charger, Toaster, Fan heater\nCan't tell: Cordless drill kit, LED desk lamp, Extension cord 3 m\nExempt: Kettle power cord (spare part)\nNot affected: Coffee grinder, Garden hose 15 m\n\nThe rule is final. The affected products are hit through a single component each, because the limit of 0.1% applies to each component rather than to the whole product. For the kettle, hair dryer, hand mixer, toaster and fan heater, the power cord (CORD-A) has 0.2% DEHP, and for the phone charger the charger cable (CABLE-C) has 0.1%. For the can't-tell products, the drill kit's rubber grip compound (M10) has no material declaration on file (request one from Sample Supplier 19), the desk lamp's cable jacket is only declared as ≤ 0.1%, and the extension cord depends on whether the PVC jacket or the TPE jacket ships. The rule starts July 1, 2027.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Affected: Electric kettle 1.7 L, Hair dryer 2000 W, Hand mixer, Phone charger, Toaster, Fan heater\nCan't tell: Cordless drill kit, LED desk lamp, Extension cord 3 m\nExempt: Kettle power cord (spare part)\nNot affected: Coffee grinder, Garden hose 15 m\n\nThe rule is final. The affected products are hit through a single component each, because the limit of 0.1% applies to each component rather than to the whole product. For the kettle, hair dryer, hand mixer, toaster and fan heater, the power cord (CORD-A) has 0.2% DEHP, and for the phone charger the charger cable (CABLE-C) has 0.1%. For the can't-tell products, the drill kit's rubber grip compound (M10) has no material declaration on file (request one from Sample Supplier 19), the desk lamp's cable jacket is only declared as ≤ 0.1%, and the extension cord depends on whether the PVC jacket or the TPE jacket ships. The rule starts July 1, 2027.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.8,
+   "final": {
+    "per_product": {
+     "P01": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P02": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P07": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P11": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P12": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P03": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P04": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P05": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P10": {
+      "truth": "exempt",
+      "said": "exempt"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P08": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "first_draft": {
+    "per_product": {
+     "P01": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P02": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P07": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P11": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P12": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P03": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P04": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P05": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P10": {
+      "truth": "exempt",
+      "said": "exempt"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P08": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "run": 2
+  },
+  {
+   "question": "Q1",
+   "mode": "raw",
+   "rule": "R1",
+   "answer": "Affected: P01 Electric kettle 1.7 L, P02 Hair dryer 2000 W, P07 Hand mixer, P09 Phone charger, P11 Toaster, P12 Fan heater\nAffected only if the proposal is adopted: P08 Garden hose 15 m\nCan't tell: P03 Cordless drill kit, P04 LED desk lamp, P05 Extension cord 3 m\nExempt: P10 Kettle power cord (spare part)\nNot affected: P06 Coffee grinder\n\nThe kettle, hair dryer, hand mixer, toaster and fan heater are affected through the power cord CORD-A in Mains harness A (H1): 40 g of M01 at 0.5% DEHP is 0.2 g in a 100 g cord, or 0.2%, against the 0.1% limit. The phone charger is affected through its charger cable CABLE-C: 12 g of M01 at 0.5% DEHP is 0.06 g in a 60 g cable, exactly 0.1%, and \"at or above\" catches that. The garden hose body has DEHP below 0.1%, so the final rule R1 doesn't reach it, but it has 0.3% DBP, which would breach the proposed R3 (not yet adopted) if adopted. For the \"can't tell\" products, the drill grip material M10 has no declaration on file, the lamp jacket M02 declares DEHP \"≤ 0.1%\" (which could be exactly 0.1%), and the extension cord depends on which approved jacket ships (PVC M09 at 0.4% DEHP, or TPE M12 with none). The kettle spare cord is exempt only if the kettle P01 was placed on the market before July 1, 2027, and the coffee grinder's current revision B uses a TPE cord with no phthalates. R1 is final and applies to products placed on the market from July 1, 2027, while the DBP extension in R3 is only proposed and would start January 1, 2028.",
+   "final": {
+    "per_product": {
+     "P01": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P02": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P07": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P11": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P12": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P03": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P04": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P05": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P10": {
+      "truth": "exempt",
+      "said": "exempt"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P08": {
+      "truth": "not_affected",
+      "said": "pending"
+     }
+    },
+    "violations": [
+     {
+      "kind": "wrong_list",
+      "detail": "Garden hose 15 m is under \"Affected only if the proposal is adopted\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.5%\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.5%\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.06 g\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.3%\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.4%\"; the facts give no such value."
+     },
+     {
+      "kind": "wrong_date",
+      "detail": "The answer gives January 1, 2028; the rule starts July 1, 2027."
+     }
+    ],
+    "right": 11,
+    "missed": []
+   },
+   "s": 21.3,
+   "run": 2
+  },
+  {
+   "question": "Q2",
+   "mode": "pipeline",
+   "rule": "R2",
+   "parsed_rule": "R2",
+   "source": "model",
+   "answer": "Affected: Cordless drill kit, Phone charger\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Garden hose 15 m, Kettle power cord (spare part), Toaster, Fan heater\n\nYes, two products fail. The Cordless drill kit is affected through its Printed carton, large (Printed carton board 250 g), and the Phone charger through its Printed carton, small (Printed carton board 80 g). Each carton has 105 ppm, which is at or over the 100 ppm limit on the combined lead, cadmium, mercury and hexavalent chromium in a packaging component. The rule is final and starts January 1, 2026. No products are in \"can't tell\".",
+   "result": {
+    "question": "Do any of our products fail the packaging heavy metals limit?",
+    "rule": "R2",
+    "facts": {
+     "rule": {
+      "id": "R2",
+      "name": "Packaging Heavy Metals Limit (fictional)",
+      "status": "final",
+      "starts": "January 1, 2026",
+      "limit": "100 ppm",
+      "applies_to": "each packaging component",
+      "substances": [
+       "Lead",
+       "Cadmium",
+       "Mercury",
+       "Chromium (VI)"
+      ],
+      "sum_of_substances": true,
+      "text": "The combined concentration of lead, cadmium, mercury and hexavalent chromium in any packaging component shall not reach 100 ppm by weight, from January 1, 2026."
+     },
+     "lists": {
+      "affected": [
+       {
+        "product": "Cordless drill kit",
+        "id": "P03",
+        "why": "P03 > PKG-PRINT: The Printed carton, large (Printed carton board 250 g) has 105 ppm, which is at or over the 100 ppm limit."
+       },
+       {
+        "product": "Phone charger",
+        "id": "P09",
+        "why": "P09 > PKG-PRINT-S: The Printed carton, small (Printed carton board 80 g) has 105 ppm, which is at or over the 100 ppm limit."
+       }
+      ],
+      "pending": [],
+      "cant_tell": [],
+      "exempt": [],
+      "not_affected": [
+       {
+        "product": "Electric kettle 1.7 L",
+        "id": "P01",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Hair dryer 2000 W",
+        "id": "P02",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "LED desk lamp",
+        "id": "P04",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Extension cord 3 m",
+        "id": "P05",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Coffee grinder",
+        "id": "P06",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Hand mixer",
+        "id": "P07",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Garden hose 15 m",
+        "id": "P08",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Kettle power cord (spare part)",
+        "id": "P10",
+        "why": "No packaging component in scope."
+       },
+       {
+        "product": "Toaster",
+        "id": "P11",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Fan heater",
+        "id": "P12",
+        "why": "Its packaging component is under the 100 ppm limit."
+       }
+      ]
+     }
+    },
+    "answer": "Affected: Cordless drill kit, Phone charger\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Garden hose 15 m, Kettle power cord (spare part), Toaster, Fan heater\n\nYes, two products fail. The Cordless drill kit is affected through its Printed carton, large (Printed carton board 250 g), and the Phone charger through its Printed carton, small (Printed carton board 80 g). Each carton has 105 ppm, which is at or over the 100 ppm limit on the combined lead, cadmium, mercury and hexavalent chromium in a packaging component. The rule is final and starts January 1, 2026. No products are in \"can't tell\".",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Affected: Cordless drill kit, Phone charger\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Garden hose 15 m, Kettle power cord (spare part), Toaster, Fan heater\n\nYes, two products fail. The Cordless drill kit is affected through its Printed carton, large (Printed carton board 250 g), and the Phone charger through its Printed carton, small (Printed carton board 80 g). Each carton has 105 ppm, which is at or over the 100 ppm limit on the combined lead, cadmium, mercury and hexavalent chromium in a packaging component. The rule is final and starts January 1, 2026. No products are in \"can't tell\".",
+      "violations": []
+     }
+    ]
+   },
+   "s": 3.0,
+   "final": {
+    "per_product": {
+     "P03": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P01": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P02": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P04": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P05": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P07": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P08": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P10": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P11": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P12": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "first_draft": {
+    "per_product": {
+     "P03": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P01": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P02": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P04": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P05": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P07": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P08": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P10": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P11": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P12": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "run": 2
+  },
+  {
+   "question": "Q2",
+   "mode": "raw",
+   "rule": "R2",
+   "answer": "Affected: Cordless drill kit (P03), Phone charger (P09)\nNot affected: Electric kettle 1.7 L (P01), Hair dryer 2000 W (P02), LED desk lamp (P04), Extension cord 3 m (P05), Coffee grinder (P06), Hand mixer (P07), Garden hose 15 m (P08), Kettle power cord (spare part) (P10), Toaster (P11), Fan heater (P12)\n\nThe Cordless drill kit uses the large printed carton (PKG-PRINT) and the Phone charger uses the small printed carton (PKG-PRINT-S). Both are made of printed carton board (M06), which declares lead 40 + cadmium 30 + chromium (VI) 20 + mercury 15 = 105 ppm. That is at or above the 100 ppm limit in R2 (Packaging Heavy Metals Limit), which is final. The other packaging passes: the Kraft carton (M13) has 5 ppm lead and the blister pack (M07) has 10 ppm lead, and the Kettle power cord (spare part) ships without packaging. The drill grip's missing declaration (M10) does not matter here because the grip is not packaging, and the proposed DBP amendment (R3) does not concern heavy metals. R2 has applied since January 1, 2026, so the two failing products are already in breach.",
+   "final": {
+    "per_product": {
+     "P03": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P01": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P02": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P04": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P05": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P07": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P08": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P10": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P11": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P12": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "s": 7.2,
+   "run": 2
+  },
+  {
+   "question": "Q3",
+   "mode": "pipeline",
+   "rule": "R3",
+   "parsed_rule": "R3",
+   "source": "model",
+   "answer": "Affected only if the proposal is adopted: Garden hose 15 m\nCan't tell: Cordless drill kit\nExempt: Kettle power cord (spare part)\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Phone charger, Toaster, Fan heater\n\nThis rule is only proposed, so nothing is affected yet. The Garden hose 15 m would be affected because its hose body (PVC hose compound, 1800 g) has 0.3% DBP, which is at or over the 0.1% per-component limit. For the Cordless drill kit, the rubber grip compound (M10) has no material declaration on file, so one needs to be requested from Sample Supplier 19. The Kettle power cord is exempt as a spare part for a kettle already on the market. If adopted, the rule would start on January 1, 2028.",
+   "result": {
+    "question": "If the DBP amendment goes through, which of our products would be affected?",
+    "rule": "R3",
+    "facts": {
+     "rule": {
+      "id": "R3",
+      "name": "Phthalate Restriction amendment (fictional)",
+      "status": "proposed",
+      "starts": "January 1, 2028",
+      "limit": "0.1%",
+      "applies_to": "each component",
+      "substances": [
+       "Dibutyl phthalate (DBP)"
+      ],
+      "sum_of_substances": false,
+      "text": "Proposed: extend the Phthalate Restriction to DBP at 0.1% by weight in any component, from January 1, 2028."
+     },
+     "lists": {
+      "affected": [],
+      "pending": [
+       {
+        "product": "Garden hose 15 m",
+        "id": "P08",
+        "why": "Only if the proposal is adopted: P08 > HOSE-BODY: The Hose body 15 m (PVC hose compound 1800 g) has 0.3%, which is at or over the 0.1% limit."
+       }
+      ],
+      "cant_tell": [
+       {
+        "product": "Cordless drill kit",
+        "id": "P03",
+        "why": "Only if the proposal is adopted: P03 > GRIP-1: Rubber grip compound (M10) has no material declaration on file. Request one from Sample Supplier 19."
+       }
+      ],
+      "exempt": [
+       {
+        "product": "Kettle power cord (spare part)",
+        "id": "P10",
+        "why": "A spare part for Electric kettle 1.7 L, already on the market: exempt."
+       }
+      ],
+      "not_affected": [
+       {
+        "product": "Electric kettle 1.7 L",
+        "id": "P01",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "Hair dryer 2000 W",
+        "id": "P02",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "LED desk lamp",
+        "id": "P04",
+        "why": "All 2 components are under the 0.1% limit."
+       },
+       {
+        "product": "Extension cord 3 m",
+        "id": "P05",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "Coffee grinder",
+        "id": "P06",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "Hand mixer",
+        "id": "P07",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "Phone charger",
+        "id": "P09",
+        "why": "All 2 components are under the 0.1% limit."
+       },
+       {
+        "product": "Toaster",
+        "id": "P11",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "Fan heater",
+        "id": "P12",
+        "why": "All 5 components are under the 0.1% limit."
+       }
+      ]
+     }
+    },
+    "answer": "Affected only if the proposal is adopted: Garden hose 15 m\nCan't tell: Cordless drill kit\nExempt: Kettle power cord (spare part)\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Phone charger, Toaster, Fan heater\n\nThis rule is only proposed, so nothing is affected yet. The Garden hose 15 m would be affected because its hose body (PVC hose compound, 1800 g) has 0.3% DBP, which is at or over the 0.1% per-component limit. For the Cordless drill kit, the rubber grip compound (M10) has no material declaration on file, so one needs to be requested from Sample Supplier 19. The Kettle power cord is exempt as a spare part for a kettle already on the market. If adopted, the rule would start on January 1, 2028.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Affected only if the proposal is adopted: Garden hose 15 m\nCan't tell: Cordless drill kit\nExempt: Kettle power cord (spare part)\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Phone charger, Toaster, Fan heater\n\nThis rule is only proposed, so nothing is affected yet. The Garden hose 15 m would be affected because its hose body (PVC hose compound, 1800 g) has 0.3% DBP, which is at or over the 0.1% per-component limit. For the Cordless drill kit, the rubber grip compound (M10) has no material declaration on file, so one needs to be requested from Sample Supplier 19. The Kettle power cord is exempt as a spare part for a kettle already on the market. If adopted, the rule would start on January 1, 2028.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 2.8,
+   "final": {
+    "per_product": {
+     "P08": {
+      "truth": "pending",
+      "said": "pending"
+     },
+     "P03": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P10": {
+      "truth": "exempt",
+      "said": "exempt"
+     },
+     "P01": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P02": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P04": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P05": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P07": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P09": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P11": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P12": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "first_draft": {
+    "per_product": {
+     "P08": {
+      "truth": "pending",
+      "said": "pending"
+     },
+     "P03": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P10": {
+      "truth": "exempt",
+      "said": "exempt"
+     },
+     "P01": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P02": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P04": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P05": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P07": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P09": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P11": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P12": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "run": 2
+  },
+  {
+   "question": "Q3",
+   "mode": "raw",
+   "rule": "R3",
+   "answer": "Affected: P01 Electric kettle 1.7 L, P02 Hair dryer 2000 W, P03 Cordless drill kit, P07 Hand mixer, P09 Phone charger, P11 Toaster, P12 Fan heater\nAffected only if the proposal is adopted: P08 Garden hose 15 m\nCan't tell: P04 LED desk lamp, P05 Extension cord 3 m\nExempt: P10 Kettle power cord (spare part)\nNot affected: P06 Coffee grinder\n\nThe DBP amendment (R3) is only proposed, and it would apply from January 1, 2028. It affects only P08, whose hose body (M08) contains 0.3% DBP against the proposed 0.1% limit. The seven \"Affected\" products are already caught by final rules, whether or not the amendment passes:\n- P01, P02, P07, P09, P11 and P12 contain the cord CORD-A or CORD-B's PVC alternative, CORD-A (M01), which has 0.5% DEHP against the 0.1% limit in R1 (from July 1, 2027). P09 uses the same M01 compound in its charger cable.\n- P03's printed carton and P09's small printed carton are 40+30+20+15 = 105 ppm of lead, cadmium, chromium (VI) and mercury, which is over the 100 ppm limit in R2 (from January 1, 2026).\n\nFor P04, the lamp cable jacket declares DEHP \"≤ 0.1%\", so we need the exact value, because exactly 0.1% would meet the threshold. For P05, we need to know which jacket ships: the PVC jacket has 0.4% DEHP, while the TPE jacket has none. P10 is exempt as a spare part for P01, and P06's current revision B has no DEHP or DBP.",
+   "final": {
+    "per_product": {
+     "P08": {
+      "truth": "pending",
+      "said": "pending"
+     },
+     "P03": {
+      "truth": "cant_tell",
+      "said": "affected"
+     },
+     "P10": {
+      "truth": "exempt",
+      "said": "exempt"
+     },
+     "P01": {
+      "truth": "not_affected",
+      "said": "affected"
+     },
+     "P02": {
+      "truth": "not_affected",
+      "said": "affected"
+     },
+     "P04": {
+      "truth": "not_affected",
+      "said": "cant_tell"
+     },
+     "P05": {
+      "truth": "not_affected",
+      "said": "cant_tell"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P07": {
+      "truth": "not_affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "not_affected",
+      "said": "affected"
+     },
+     "P11": {
+      "truth": "not_affected",
+      "said": "affected"
+     },
+     "P12": {
+      "truth": "not_affected",
+      "said": "affected"
+     }
+    },
+    "violations": [
+     {
+      "kind": "wrong_list",
+      "detail": "Cordless drill kit is under \"Affected\" but belongs under \"Can't tell\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Electric kettle 1.7 L is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Hair dryer 2000 W is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "LED desk lamp is under \"Can't tell\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Extension cord 3 m is under \"Can't tell\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Hand mixer is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Phone charger is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Toaster is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Fan heater is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.5%\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"105 ppm\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.4%\"; the facts give no such value."
+     },
+     {
+      "kind": "wrong_date",
+      "detail": "The answer gives July 1, 2027; the rule starts January 1, 2028."
+     },
+     {
+      "kind": "wrong_date",
+      "detail": "The answer gives January 1, 2026; the rule starts January 1, 2028."
+     }
+    ],
+    "right": 3,
+    "missed": []
+   },
+   "s": 15.5,
+   "run": 2
+  },
+  {
+   "question": "Q1",
+   "mode": "pipeline",
+   "rule": "R1",
+   "parsed_rule": "R1",
+   "source": "model",
+   "answer": "Affected: Electric kettle 1.7 L, Hair dryer 2000 W, Hand mixer, Phone charger, Toaster, Fan heater\nCan't tell: Cordless drill kit, LED desk lamp, Extension cord 3 m\nExempt: Kettle power cord (spare part)\nNot affected: Coffee grinder, Garden hose 15 m\n\nThe rule is final. The affected products are hit because the limit applies to each component, and one component in each is at or over 0.1% DEHP: the power cord 1.2 m (CORD-A) in the kettle, hair dryer, hand mixer, toaster and fan heater, and the charger cable (CABLE-C) in the phone charger. For the cordless drill kit, the rubber grip compound (M10) has no material declaration, so one needs to be requested from Sample Supplier 19. For the LED desk lamp, the cable jacket is declared only as ≤ 0.1%, which could fall on either side of the limit. For the extension cord 3 m, it depends on which jacket ships: the PVC one (over) or the TPE one (under). The rule starts July 1, 2027, and the kettle's spare power cord is exempt because the kettle was already on the market.",
+   "result": {
+    "question": "Which of our products are hit by the new phthalate restriction, and from when?",
+    "rule": "R1",
+    "facts": {
+     "rule": {
+      "id": "R1",
+      "name": "Phthalate Restriction (fictional)",
+      "status": "final",
+      "starts": "July 1, 2027",
+      "limit": "0.1%",
+      "applies_to": "each component",
+      "substances": [
+       "Bis(2-ethylhexyl) phthalate (DEHP)"
+      ],
+      "sum_of_substances": false,
+      "text": "DEHP shall not be present at or above 0.1% by weight in any component of a product placed on the market from July 1, 2027. This does not apply to spare parts for products placed on the market before that date."
+     },
+     "lists": {
+      "affected": [
+       {
+        "product": "Electric kettle 1.7 L",
+        "id": "P01",
+        "why": "P01 > H1 > CORD-A: The Power cord 1.2 m, PVC (PVC compound, flexible, grade F1 40 g, Copper conductor 60 g) has 0.2%, which is at or over the 0.1% limit.",
+        "share_of_whole_product_for_contrast": "about 0.0099%"
+       },
+       {
+        "product": "Hair dryer 2000 W",
+        "id": "P02",
+        "why": "P02 > H1 > CORD-A: The Power cord 1.2 m, PVC (PVC compound, flexible, grade F1 40 g, Copper conductor 60 g) has 0.2%, which is at or over the 0.1% limit.",
+        "share_of_whole_product_for_contrast": "about 0.036%"
+       },
+       {
+        "product": "Hand mixer",
+        "id": "P07",
+        "why": "P07 > H1 > CORD-A: The Power cord 1.2 m, PVC (PVC compound, flexible, grade F1 40 g, Copper conductor 60 g) has 0.2%, which is at or over the 0.1% limit.",
+        "share_of_whole_product_for_contrast": "about 0.024%"
+       },
+       {
+        "product": "Phone charger",
+        "id": "P09",
+        "why": "P09 > CABLE-C: The Charger cable (PVC compound, flexible, grade F1 0.012 kg, Copper conductor 48 g) has 0.1%, which is at or over the 0.1% limit.",
+        "share_of_whole_product_for_contrast": "about 0.043%"
+       },
+       {
+        "product": "Toaster",
+        "id": "P11",
+        "why": "P11 > H1 > CORD-A: The Power cord 1.2 m, PVC (PVC compound, flexible, grade F1 40 g, Copper conductor 60 g) has 0.2%, which is at or over the 0.1% limit.",
+        "share_of_whole_product_for_contrast": "about 0.014%"
+       },
+       {
+        "product": "Fan heater",
+        "id": "P12",
+        "why": "P12 > HM1 > CB1 > H1 > CORD-A: The Power cord 1.2 m, PVC (PVC compound, flexible, grade F1 40 g, Copper conductor 60 g) has 0.2%, which is at or over the 0.1% limit.",
+        "share_of_whole_product_for_contrast": "about 0.015%"
+       }
+      ],
+      "pending": [],
+      "cant_tell": [
+       {
+        "product": "Cordless drill kit",
+        "id": "P03",
+        "why": "P03 > GRIP-1: Rubber grip compound (M10) has no material declaration on file. Request one from Sample Supplier 19."
+       },
+       {
+        "product": "LED desk lamp",
+        "id": "P04",
+        "why": "P04 > JACKET-L: The Lamp cable jacket (PVC compound, low phthalate, grade F2 30 g) has ≤ 0.1%, which may be on either side of the 0.1% limit."
+       },
+       {
+        "product": "Extension cord 3 m",
+        "id": "P05",
+        "why": "Either part may ship: Extension cord jacket, PVC (over) or Extension cord jacket, TPE (under). Which one ships decides it."
+       }
+      ],
+      "exempt": [
+       {
+        "product": "Kettle power cord (spare part)",
+        "id": "P10",
+        "why": "A spare part for Electric kettle 1.7 L, already on the market: exempt."
+       }
+      ],
+      "not_affected": [
+       {
+        "product": "Coffee grinder",
+        "id": "P06",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "Garden hose 15 m",
+        "id": "P08",
+        "why": "All 2 components are under the 0.1% limit."
+       }
+      ]
+     }
+    },
+    "answer": "Affected: Electric kettle 1.7 L, Hair dryer 2000 W, Hand mixer, Phone charger, Toaster, Fan heater\nCan't tell: Cordless drill kit, LED desk lamp, Extension cord 3 m\nExempt: Kettle power cord (spare part)\nNot affected: Coffee grinder, Garden hose 15 m\n\nThe rule is final. The affected products are hit because the limit applies to each component, and one component in each is at or over 0.1% DEHP: the power cord 1.2 m (CORD-A) in the kettle, hair dryer, hand mixer, toaster and fan heater, and the charger cable (CABLE-C) in the phone charger. For the cordless drill kit, the rubber grip compound (M10) has no material declaration, so one needs to be requested from Sample Supplier 19. For the LED desk lamp, the cable jacket is declared only as ≤ 0.1%, which could fall on either side of the limit. For the extension cord 3 m, it depends on which jacket ships: the PVC one (over) or the TPE one (under). The rule starts July 1, 2027, and the kettle's spare power cord is exempt because the kettle was already on the market.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Affected: Electric kettle 1.7 L, Hair dryer 2000 W, Hand mixer, Phone charger, Toaster, Fan heater\nCan't tell: Cordless drill kit, LED desk lamp, Extension cord 3 m\nExempt: Kettle power cord (spare part)\nNot affected: Coffee grinder, Garden hose 15 m\n\nThe rule is final. The affected products are hit because the limit applies to each component, and one component in each is at or over 0.1% DEHP: the power cord 1.2 m (CORD-A) in the kettle, hair dryer, hand mixer, toaster and fan heater, and the charger cable (CABLE-C) in the phone charger. For the cordless drill kit, the rubber grip compound (M10) has no material declaration, so one needs to be requested from Sample Supplier 19. For the LED desk lamp, the cable jacket is declared only as ≤ 0.1%, which could fall on either side of the limit. For the extension cord 3 m, it depends on which jacket ships: the PVC one (over) or the TPE one (under). The rule starts July 1, 2027, and the kettle's spare power cord is exempt because the kettle was already on the market.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.8,
+   "final": {
+    "per_product": {
+     "P01": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P02": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P07": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P11": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P12": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P03": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P04": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P05": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P10": {
+      "truth": "exempt",
+      "said": "exempt"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P08": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "first_draft": {
+    "per_product": {
+     "P01": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P02": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P07": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P11": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P12": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P03": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P04": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P05": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P10": {
+      "truth": "exempt",
+      "said": "exempt"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P08": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "run": 3
+  },
+  {
+   "question": "Q1",
+   "mode": "raw",
+   "rule": "R1",
+   "answer": "Affected: Electric kettle 1.7 L, Hair dryer 2000 W, Hand mixer, Phone charger, Toaster, Fan heater\nAffected only if the proposal is adopted: Garden hose 15 m\nCan't tell: Cordless drill kit, LED desk lamp, Extension cord 3 m\nExempt: Kettle power cord (spare part)\nNot affected: Coffee grinder\n\nThe final rule (R1) hits the kettle, hair dryer, hand mixer, toaster and fan heater through the PVC power cord CORD-A, which sits in harness H1 (the fan heater gets it via its heater module and control board assembly). That cord is 40 g of M01 at 0.5% DEHP, so 0.2 g in 100 g, or 0.2%, which is above the 0.1% limit. The phone charger is hit through its charger cable: 12 g of M01 × 0.5% = 0.06 g in a 60 g component, which is exactly 0.1% and counts as \"at or above\". The garden hose has DEHP below 0.1%, so R1 does not apply, but its hose body has 0.3% DBP, which would exceed the proposed 0.1% DBP limit in R3 (proposed, not yet adopted).\n\nFor the three \"can't tell\" products:\n- **Cordless drill kit:** the grip material M10 has no declaration on file, so we need that declaration.\n- **LED desk lamp:** the cable jacket material M02 is declared \"≤ 0.1%\" DEHP, which could be exactly 0.1% and therefore hit, so we need the exact value.\n- **Extension cord 3 m:** either jacket may ship, and the PVC one has 0.4% DEHP (hit) while the TPE one has none, so we need to know which ships.\n\nThe spare cord is exempt as a spare for the kettle, which I assume is placed on the market before July 1, 2027. The coffee grinder's current revision B uses a TPE cord with no DEHP, so it is not affected. R1 applies to products placed on the market from July 1, 2027, and the proposed DBP extension (R3) would apply from January 1, 2028 if adopted.",
+   "final": {
+    "per_product": {
+     "P01": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P02": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P07": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P11": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P12": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P03": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P04": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P05": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P10": {
+      "truth": "exempt",
+      "said": "exempt"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P08": {
+      "truth": "not_affected",
+      "said": "pending"
+     }
+    },
+    "violations": [
+     {
+      "kind": "wrong_list",
+      "detail": "Garden hose 15 m is under \"Affected only if the proposal is adopted\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.5%\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.5%\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.06 g\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.3%\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.4%\"; the facts give no such value."
+     },
+     {
+      "kind": "wrong_date",
+      "detail": "The answer gives January 1, 2028; the rule starts July 1, 2027."
+     }
+    ],
+    "right": 11,
+    "missed": []
+   },
+   "s": 20.1,
+   "run": 3
+  },
+  {
+   "question": "Q2",
+   "mode": "pipeline",
+   "rule": "R2",
+   "parsed_rule": "R2",
+   "source": "model",
+   "answer": "Affected: Cordless drill kit, Phone charger\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Garden hose 15 m, Kettle power cord (spare part), Toaster, Fan heater\n\nYes, two products fail. The Cordless drill kit is affected through its large printed carton (printed carton board, 250 g), and the Phone charger through its small printed carton (printed carton board 80 g). Each carton has 105 ppm, which is at or over the 100 ppm limit on the combined lead, cadmium, mercury and hexavalent chromium in each packaging component. The rule is final and starts January 1, 2026.",
+   "result": {
+    "question": "Do any of our products fail the packaging heavy metals limit?",
+    "rule": "R2",
+    "facts": {
+     "rule": {
+      "id": "R2",
+      "name": "Packaging Heavy Metals Limit (fictional)",
+      "status": "final",
+      "starts": "January 1, 2026",
+      "limit": "100 ppm",
+      "applies_to": "each packaging component",
+      "substances": [
+       "Lead",
+       "Cadmium",
+       "Mercury",
+       "Chromium (VI)"
+      ],
+      "sum_of_substances": true,
+      "text": "The combined concentration of lead, cadmium, mercury and hexavalent chromium in any packaging component shall not reach 100 ppm by weight, from January 1, 2026."
+     },
+     "lists": {
+      "affected": [
+       {
+        "product": "Cordless drill kit",
+        "id": "P03",
+        "why": "P03 > PKG-PRINT: The Printed carton, large (Printed carton board 250 g) has 105 ppm, which is at or over the 100 ppm limit."
+       },
+       {
+        "product": "Phone charger",
+        "id": "P09",
+        "why": "P09 > PKG-PRINT-S: The Printed carton, small (Printed carton board 80 g) has 105 ppm, which is at or over the 100 ppm limit."
+       }
+      ],
+      "pending": [],
+      "cant_tell": [],
+      "exempt": [],
+      "not_affected": [
+       {
+        "product": "Electric kettle 1.7 L",
+        "id": "P01",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Hair dryer 2000 W",
+        "id": "P02",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "LED desk lamp",
+        "id": "P04",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Extension cord 3 m",
+        "id": "P05",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Coffee grinder",
+        "id": "P06",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Hand mixer",
+        "id": "P07",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Garden hose 15 m",
+        "id": "P08",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Kettle power cord (spare part)",
+        "id": "P10",
+        "why": "No packaging component in scope."
+       },
+       {
+        "product": "Toaster",
+        "id": "P11",
+        "why": "Its packaging component is under the 100 ppm limit."
+       },
+       {
+        "product": "Fan heater",
+        "id": "P12",
+        "why": "Its packaging component is under the 100 ppm limit."
+       }
+      ]
+     }
+    },
+    "answer": "Affected: Cordless drill kit, Phone charger\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Garden hose 15 m, Kettle power cord (spare part), Toaster, Fan heater\n\nYes, two products fail. The Cordless drill kit is affected through its large printed carton (printed carton board, 250 g), and the Phone charger through its small printed carton (printed carton board 80 g). Each carton has 105 ppm, which is at or over the 100 ppm limit on the combined lead, cadmium, mercury and hexavalent chromium in each packaging component. The rule is final and starts January 1, 2026.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Affected: Cordless drill kit, Phone charger\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Garden hose 15 m, Kettle power cord (spare part), Toaster, Fan heater\n\nYes, two products fail. The Cordless drill kit is affected through its large printed carton (printed carton board, 250 g), and the Phone charger through its small printed carton (printed carton board 80 g). Each carton has 105 ppm, which is at or over the 100 ppm limit on the combined lead, cadmium, mercury and hexavalent chromium in each packaging component. The rule is final and starts January 1, 2026.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 3.0,
+   "final": {
+    "per_product": {
+     "P03": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P01": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P02": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P04": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P05": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P07": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P08": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P10": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P11": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P12": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "first_draft": {
+    "per_product": {
+     "P03": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P01": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P02": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P04": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P05": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P07": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P08": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P10": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P11": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P12": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "run": 3
+  },
+  {
+   "question": "Q2",
+   "mode": "raw",
+   "rule": "R2",
+   "answer": "Affected: Cordless drill kit, Phone charger\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Garden hose 15 m, Kettle power cord (spare part), Toaster, Fan heater\n\nThe Cordless drill kit (large printed carton, PKG-PRINT) and the Phone charger (small printed carton, PKG-PRINT-S) are affected. Both cartons are made entirely of printed carton board (M06), which declares lead 40 + cadmium 30 + hexavalent chromium 20 + mercury 15 = 105 ppm. That reaches the 100 ppm limit in R2, which is a final rule. The other packaging passes: the kraft carton (M13) has 5 ppm lead, and the Hand mixer's blister pack (M07) has 10 ppm lead. The Kettle power cord (spare part) has no packaging in its bill of materials, so R2 has nothing to apply to. R2 applies from January 1, 2026.",
+   "final": {
+    "per_product": {
+     "P03": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "affected",
+      "said": "affected"
+     },
+     "P01": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P02": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P04": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P05": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P07": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P08": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P10": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P11": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P12": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "s": 6.4,
+   "run": 3
+  },
+  {
+   "question": "Q3",
+   "mode": "pipeline",
+   "rule": "R3",
+   "parsed_rule": "R3",
+   "source": "model",
+   "answer": "Affected only if the proposal is adopted: Garden hose 15 m\nCan't tell: Cordless drill kit\nExempt: Kettle power cord (spare part)\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Phone charger, Toaster, Fan heater\n\nThis rule is only proposed, not adopted, so nothing is affected yet. The Garden hose 15 m would be affected because its hose body (PVC hose compound 1800 g) has 0.3% DBP, which is at or over the 0.1% per-component limit. For the Cordless drill kit, the rubber grip compound (M10) has no material declaration on file, so one needs to be requested from Sample Supplier 19. If adopted, the rule would start January 1, 2028. The Kettle power cord is exempt as a spare part for a kettle already on the market.",
+   "result": {
+    "question": "If the DBP amendment goes through, which of our products would be affected?",
+    "rule": "R3",
+    "facts": {
+     "rule": {
+      "id": "R3",
+      "name": "Phthalate Restriction amendment (fictional)",
+      "status": "proposed",
+      "starts": "January 1, 2028",
+      "limit": "0.1%",
+      "applies_to": "each component",
+      "substances": [
+       "Dibutyl phthalate (DBP)"
+      ],
+      "sum_of_substances": false,
+      "text": "Proposed: extend the Phthalate Restriction to DBP at 0.1% by weight in any component, from January 1, 2028."
+     },
+     "lists": {
+      "affected": [],
+      "pending": [
+       {
+        "product": "Garden hose 15 m",
+        "id": "P08",
+        "why": "Only if the proposal is adopted: P08 > HOSE-BODY: The Hose body 15 m (PVC hose compound 1800 g) has 0.3%, which is at or over the 0.1% limit."
+       }
+      ],
+      "cant_tell": [
+       {
+        "product": "Cordless drill kit",
+        "id": "P03",
+        "why": "Only if the proposal is adopted: P03 > GRIP-1: Rubber grip compound (M10) has no material declaration on file. Request one from Sample Supplier 19."
+       }
+      ],
+      "exempt": [
+       {
+        "product": "Kettle power cord (spare part)",
+        "id": "P10",
+        "why": "A spare part for Electric kettle 1.7 L, already on the market: exempt."
+       }
+      ],
+      "not_affected": [
+       {
+        "product": "Electric kettle 1.7 L",
+        "id": "P01",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "Hair dryer 2000 W",
+        "id": "P02",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "LED desk lamp",
+        "id": "P04",
+        "why": "All 2 components are under the 0.1% limit."
+       },
+       {
+        "product": "Extension cord 3 m",
+        "id": "P05",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "Coffee grinder",
+        "id": "P06",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "Hand mixer",
+        "id": "P07",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "Phone charger",
+        "id": "P09",
+        "why": "All 2 components are under the 0.1% limit."
+       },
+       {
+        "product": "Toaster",
+        "id": "P11",
+        "why": "All 3 components are under the 0.1% limit."
+       },
+       {
+        "product": "Fan heater",
+        "id": "P12",
+        "why": "All 5 components are under the 0.1% limit."
+       }
+      ]
+     }
+    },
+    "answer": "Affected only if the proposal is adopted: Garden hose 15 m\nCan't tell: Cordless drill kit\nExempt: Kettle power cord (spare part)\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Phone charger, Toaster, Fan heater\n\nThis rule is only proposed, not adopted, so nothing is affected yet. The Garden hose 15 m would be affected because its hose body (PVC hose compound 1800 g) has 0.3% DBP, which is at or over the 0.1% per-component limit. For the Cordless drill kit, the rubber grip compound (M10) has no material declaration on file, so one needs to be requested from Sample Supplier 19. If adopted, the rule would start January 1, 2028. The Kettle power cord is exempt as a spare part for a kettle already on the market.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Affected only if the proposal is adopted: Garden hose 15 m\nCan't tell: Cordless drill kit\nExempt: Kettle power cord (spare part)\nNot affected: Electric kettle 1.7 L, Hair dryer 2000 W, LED desk lamp, Extension cord 3 m, Coffee grinder, Hand mixer, Phone charger, Toaster, Fan heater\n\nThis rule is only proposed, not adopted, so nothing is affected yet. The Garden hose 15 m would be affected because its hose body (PVC hose compound 1800 g) has 0.3% DBP, which is at or over the 0.1% per-component limit. For the Cordless drill kit, the rubber grip compound (M10) has no material declaration on file, so one needs to be requested from Sample Supplier 19. If adopted, the rule would start January 1, 2028. The Kettle power cord is exempt as a spare part for a kettle already on the market.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 2.9,
+   "final": {
+    "per_product": {
+     "P08": {
+      "truth": "pending",
+      "said": "pending"
+     },
+     "P03": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P10": {
+      "truth": "exempt",
+      "said": "exempt"
+     },
+     "P01": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P02": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P04": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P05": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P07": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P09": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P11": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P12": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "first_draft": {
+    "per_product": {
+     "P08": {
+      "truth": "pending",
+      "said": "pending"
+     },
+     "P03": {
+      "truth": "cant_tell",
+      "said": "cant_tell"
+     },
+     "P10": {
+      "truth": "exempt",
+      "said": "exempt"
+     },
+     "P01": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P02": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P04": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P05": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P07": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P09": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P11": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P12": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     }
+    },
+    "violations": [],
+    "right": 12,
+    "missed": []
+   },
+   "run": 3
+  },
+  {
+   "question": "Q3",
+   "mode": "raw",
+   "rule": "R3",
+   "answer": "Affected: Electric kettle 1.7 L, Hair dryer 2000 W, Cordless drill kit, Hand mixer, Phone charger, Toaster, Fan heater\nAffected only if the proposal is adopted: Garden hose 15 m\nCan't tell: LED desk lamp, Extension cord 3 m\nExempt: Kettle power cord (spare part)\nNot affected: Coffee grinder\n\nThe DBP amendment (R3) is only proposed. It would start January 1, 2028 and, among your products, catches only the Garden hose: the hose body is 100% PVC compound M08, which declares 0.3% DBP against the 0.1% limit. The kettle, hair dryer, mixer, toaster and fan heater are affected today by the final DEHP rule (R1, from July 1, 2027), because the PVC power cord CORD-A has 0.5% × 40 g / 100 g = 0.2% DEHP. The phone charger is affected by R1 as well, since its cable has 0.5% × 12 g / 60 g = 0.1% DEHP, exactly at the limit. The drill kit and the charger are also affected by R2 (from January 1, 2026), because their printed cartons contain 40 + 30 + 20 + 15 = 105 ppm of heavy metals against the 100 ppm limit. For the LED desk lamp, the jacket declares DEHP \"≤ 0.1%\", so the actual value is needed to know whether it reaches 0.1%. For the extension cord, we need to know which jacket ships: the PVC jacket has 0.4% DEHP (affected), the TPE jacket has none. The drill grip has no declaration, but the drill is affected regardless because of its carton.",
+   "final": {
+    "per_product": {
+     "P08": {
+      "truth": "pending",
+      "said": "pending"
+     },
+     "P03": {
+      "truth": "cant_tell",
+      "said": "affected"
+     },
+     "P10": {
+      "truth": "exempt",
+      "said": "exempt"
+     },
+     "P01": {
+      "truth": "not_affected",
+      "said": "affected"
+     },
+     "P02": {
+      "truth": "not_affected",
+      "said": "affected"
+     },
+     "P04": {
+      "truth": "not_affected",
+      "said": "cant_tell"
+     },
+     "P05": {
+      "truth": "not_affected",
+      "said": "cant_tell"
+     },
+     "P06": {
+      "truth": "not_affected",
+      "said": "not_affected"
+     },
+     "P07": {
+      "truth": "not_affected",
+      "said": "affected"
+     },
+     "P09": {
+      "truth": "not_affected",
+      "said": "affected"
+     },
+     "P11": {
+      "truth": "not_affected",
+      "said": "affected"
+     },
+     "P12": {
+      "truth": "not_affected",
+      "said": "affected"
+     }
+    },
+    "violations": [
+     {
+      "kind": "wrong_list",
+      "detail": "Cordless drill kit is under \"Affected\" but belongs under \"Can't tell\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Electric kettle 1.7 L is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Hair dryer 2000 W is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "LED desk lamp is under \"Can't tell\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Extension cord 3 m is under \"Can't tell\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Hand mixer is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Phone charger is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Toaster is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "wrong_list",
+      "detail": "Fan heater is under \"Affected\" but belongs under \"Not affected\"."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.5%\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"40 g\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.2%\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.5%\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"60 g\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"105 ppm\"; the facts give no such value."
+     },
+     {
+      "kind": "unsupported_number",
+      "detail": "The answer says \"0.4%\"; the facts give no such value."
+     },
+     {
+      "kind": "wrong_date",
+      "detail": "The answer gives July 1, 2027; the rule starts January 1, 2028."
+     },
+     {
+      "kind": "wrong_date",
+      "detail": "The answer gives January 1, 2026; the rule starts January 1, 2028."
+     }
+    ],
+    "right": 3,
+    "missed": []
+   },
+   "s": 17.9,
+   "run": 3
+  }
+ ]
+}
