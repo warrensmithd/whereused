@@ -51,6 +51,10 @@ def main(path: str) -> None:
                 print(f"| {cat.products[pid].name} | {LABEL[vs[0]['truth']]} | {said}{flag} |")
         kinds = Counter(v["kind"] for r in raw for v in r["final"]["violations"])
         print(f"\nGate findings on raw answers: {dict(kinds)}")
+    cut = [r for r in rs if r.get("call", {}).get("stop_reason") not in (None, "end_turn")]
+    if cut:
+        print(f"\n{len(cut)} answers were cut off before they finished: "
+              + ", ".join(f"run {r['run']} {r['question']} {r['mode']} ({r['call']['stop_reason']})" for r in cut))
     pipe = [r for r in rs if r["mode"] == "pipeline"]
     if pipe:
         print(f"\nPipeline outcome: {dict(Counter(r['source'] for r in pipe))}; rule picked right: "

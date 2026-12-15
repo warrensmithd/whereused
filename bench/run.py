@@ -49,6 +49,7 @@ def run_pipeline(q: dict, llm) -> dict:
     t0 = time.perf_counter()
     r = pipeline.run(q["text"], llm, cat=CAT)
     out = {"question": q["id"], "mode": "pipeline", "rule": q["rule"], "parsed_rule": r.rule, "source": r.source,
+           "call": dict(getattr(llm, "last", {})),
            "answer": r.answer, "result": r.to_dict(), "s": round(time.perf_counter() - t0, 1)}
     if r.rule == q["rule"]:
         out["final"] = score(r.answer, q["rule"])
@@ -60,7 +61,7 @@ def run_raw(q: dict, llm) -> dict:
     t0 = time.perf_counter()
     answer = llm.complete(pipeline.RAW_SYSTEM, pipeline.raw_prompt(q["text"], CAT))
     return {"question": q["id"], "mode": "raw", "rule": q["rule"], "answer": answer, "final": score(answer, q["rule"]),
-            "s": round(time.perf_counter() - t0, 1)}
+            "call": dict(getattr(llm, "last", {})), "s": round(time.perf_counter() - t0, 1)}
 
 
 def main() -> None:
@@ -100,7 +101,10 @@ def main() -> None:
                         sys.exit(1)
                     continue
                 f = res.get("final")
-                tag = f"{f['right']}/{len(f['per_product'])} right, missed {f['missed'] or 'none'}" if f else f"rule {res.get('parsed_rule')}"
+                tag = f"{f['right']}/{len(f['per_product'])} right, missed {len(f['missed'])}" if f else f"rule {res.get('parsed_rule')}"
+                stop = res.get("call", {}).get("stop_reason")
+                if stop and stop != "end_turn":
+                    tag += f"  CUT OFF ({stop})"
                 print(f"run {run} {q['id']} {m:8} {tag}", flush=True)
                 out.write_text(json.dumps({"provider": llm.name, "model": getattr(llm, "model", None), "data": a.data or "data", "products": len(CAT.products),
                                            "results": results}, indent=1, ensure_ascii=False))

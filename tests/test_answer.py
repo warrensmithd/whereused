@@ -77,3 +77,11 @@ def test_source_numbers_allowed_computed_ones_refused():
     base = pipeline.render_facts(p)
     assert agate.check(base + " The cord has 40 g of a compound with 0.5% DEHP. The amendment would start January 1, 2028.", p, CAT).passed
     assert "unsupported_number" in {v.kind for v in agate.check(base + " That is 0.06 g of DEHP.", p, CAT).violations}
+
+
+def test_cut_off_list_counts_every_unnamed_product_as_missing():
+    # From the 500-product run: an answer that stopped at "Can't tell:" left those products in no list.
+    p = pipeline.packet("R1", CAT)
+    cut = pipeline.render_facts(p).split("Can't tell:")[0] + "Can't tell:"
+    kinds = [v.kind for v in agate.check(cut, p, CAT).violations]
+    assert kinds.count("product_missing") == 6  # 3 can't tell, 1 exempt, 2 not affected

@@ -21,13 +21,22 @@ class AnthropicLLM:
         self.client = anthropic.Anthropic()
         self.model = model or os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5")
 
+    last: dict = {}
+
     def complete(self, system: str, user: str) -> str:
-        msg = self.client.messages.create(model=self.model, max_tokens=16000, system=system,
-                                          messages=[{"role": "user", "content": user}])
+        # Streamed, so a long answer (500 product names, plus the model's thinking) isn't refused or cut short.
+        with self.client.messages.stream(model=self.model, max_tokens=64000, system=system,
+                                         messages=[{"role": "user", "content": user}]) as s:
+            msg = s.get_final_message()
+        u = getattr(msg, "usage", None)
+        self.last = {"stop_reason": msg.stop_reason,
+                     "input_tokens": getattr(u, "input_tokens", None), "output_tokens": getattr(u, "output_tokens", None)}
         return "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()
 
 
 class MockLLM:
+    last: dict = {"stop_reason": "end_turn"}
+
     """Deterministic stand-in: picks the rule by keyword and explains with the code-written answer.
     It is always right, so it only tests the plumbing; mistakes come from `pipeline.simulate`."""
 

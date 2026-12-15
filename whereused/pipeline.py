@@ -27,6 +27,7 @@ Format:
 - First, one line per list that has products, in this order and with exactly these labels:
   Affected: / Affected only if the proposal is adopted: / Can't tell: / Exempt: / Not affected:
   followed by the product names, separated by commas. Every product goes in exactly one list.
+  For the "Not affected:" list only, you may write "all other products" instead of naming them.
 - Then a blank line and at most five sentences: why the affected products are affected (name the part),
   what is missing for each "can't tell", and when the rule starts.
 Rules: copy every number exactly as given; never compute a new one. Never move a product between lists.
