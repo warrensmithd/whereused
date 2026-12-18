@@ -56,3 +56,7 @@ python bench/check_key.py
 python bench/run.py --runs 3
 python bench/summarize.py bench/results-2026-12-15.json
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
